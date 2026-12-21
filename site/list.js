@@ -21,7 +21,7 @@
   // Per board: the ranking value (higher first unless lowerIsBetter) and the columns.
   const boards = {
     cpu: {
-      note: "One complete run: ten workloads, multi-core then single-core, scored against the Nokia 8 (800).",
+      note: "One complete run: ten workloads, multi-core then single-core (TB-9.5 scale).",
       main: "multi", fmt: score, label: "Multi-core",
       cols: [["single", "Single-core", score, true], ["multi", "Multi-core", score, true]],
     },

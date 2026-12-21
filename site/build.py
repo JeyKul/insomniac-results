@@ -323,7 +323,7 @@ def result_page(r: dict) -> str:
     facts = [("Device", e(r["device"])), ("Model", e(r["model"]) if android else ""), ("Chip", e(r["chip"]) if android else ""),
              ("CPU", e(r["cpu"])), ("GPU", e(r["gpu"])), ("Board", e(r["board_name"])), ("OS", e(r["os"])),
              ("Cores", e(r["cores"] or "")), ("App", e(f"Insomniac {r['version']} ({r['frontend']})")),
-             ("Score version", e(r["scoreVersion"])), ("Measured", e(r["createdAt"].replace("T", " ").replace("Z", " UTC"))),
+             ("Score version", e(r["scoreVersion"].replace("-NOKIA8-SD835", ""))), ("Measured", e(r["createdAt"].replace("T", " ").replace("Z", " UTC"))),
              ("Submitted by", e(r["submitter"] or "anonymous"))]
     dl = lambda rows: "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows if v)
     tags = "".join(f'<span class="tag">{e(t)}</span>' for t in r["tags"])

@@ -26,7 +26,7 @@ PROOF_PORTABLE = {0, 1, 2, 8, 9}  # INS_PROOF_PORTABLE_MASK 0x307
 RELEASE_SIGNERS = {"13a087e110506783a58f1716cc851344aa26ab7ba2e4c1122c0f2c19759a1a77"}  # CN=Insomniac, O=Nightshot
 DEBUG_SIGNERS = {"4d680488eb6433bd3dfb9a4b09a75f90b28ad66df6c505b2c5c946716b7f1ae8"}    # Android debug key (testing)
 
-# TB-9.5: Nokia 8 (SD835) multi-core throughput = 800 points; core/src/engine.cpp.
+# TB-9.5: reference multi-core throughput = 800 points; core/src/engine.cpp.
 CPU_SCORE_VERSION = "TB-9.5-NOKIA8-SD835"
 CPU_REFERENCE = [227977500.0, 17796.0, 10572978750.0, 34170000.0, 447506250.0,
                  21294000.0, 61306400.0, 45436125.0, 22678312.0, 147895625.0]
