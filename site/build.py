@@ -8,6 +8,7 @@ downloaded) into public/. No dependencies.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import math
@@ -100,7 +101,7 @@ def load_results() -> list[dict]:
             if d.get("manufacturer", "").lower() == "samsung":
                 photo, thumb, marketing = device_photo(model, d.get("color", ""))
             if model in potatoes:
-                photo = thumb = "potato.svg"
+                photo = thumb = "potato.webp"
             name = marketing or " ".join(x for x in (d.get("manufacturer", "").capitalize(), model) if x).strip() or chip
             sub = (f"{model} · " if marketing else "") + chip
         else:
@@ -179,16 +180,22 @@ def picture(r: dict, depth: int, big: bool) -> str:
     return PHONE_SVG if r["platform"] == "android" else DESKTOP_SVG
 
 
+# Changes with the stylesheet and script, so browsers never mix a new page
+# with a cached old stylesheet.
+ASSET_VERSION = hashlib.sha256((SITE / "style.css").read_bytes() + (SITE / "list.js").read_bytes()).hexdigest()[:10]
+
+
 def page(title: str, body: str, depth: int = 0) -> str:
     up = "../" * depth
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><link rel="stylesheet" href="{up}style.css"><link rel="icon" href="{up}icon.svg"></head>
+<title>{e(title)}</title><link rel="stylesheet" href="{up}style.css?v={ASSET_VERSION}"><link rel="icon" href="{up}icon.svg"></head>
 <body><header class="top"><a class="brand" href="{up}index.html"><img src="{up}icon.svg" alt="">Insomniac results</a></header>
 <main>{body}</main>
 <footer>Results are submitted through the Insomniac Telegram bot and checked before publishing.
 <a href="https://github.com/JeyKul/insomniac/blob/main/docs/RESULT_FORMAT.md">How verification works</a>.
-Samsung product images © Samsung Electronics.</footer>
+Samsung product images © Samsung Electronics.
+<a href="https://www.magnific.com/free-psd/single-yellow-potato-closeup-studio-shot_409862634.htm">Potato image by tohamina on Magnific</a>.</footer>
 </body></html>
 """
 
@@ -246,20 +253,20 @@ def memory_sections(r: dict) -> str:
         chart = line_chart([(per_core(t), t["throughput"] / 1e9) for t in cache], "Cache sweep", lambda v: f"{v:.0f} GB/s")
         rows = "".join(f'<tr><td>{e(fmt_bytes(per_core(t)))} per core</td><td class="num"><b>{t["throughput"] / 1e9:.1f} GB/s</b></td></tr>'
                        for t in cache)
-        out += (f'<section class="card wide"><h2>Cache sweep · TRIAD · {e(r["memMode"])}-core</h2>{chart}'
+        out += (f'<section class="card"><h2>Cache sweep · TRIAD · {e(r["memMode"])}-core</h2>{chart}'
                 f'<details><summary>All {len(cache)} points</summary><table class="tests">{rows}</table></details></section>')
     if stream:
         top = max(t["throughput"] for t in stream)
         rows = "".join(f'<tr><td>{e(t.get("kernel", ""))}</td><td class="barcell"><span class="hbar" style="width:{100 * t["throughput"] / top:.1f}%"></span></td>'
                        f'<td class="num"><b>{t["throughput"] / 1e9:.1f} GB/s</b></td></tr>' for t in stream)
-        out += (f'<section class="card wide"><h2>Large-array STREAM · {e(fmt_bytes(stream[0].get("arrayBytes", 0)))} per array · '
+        out += (f'<section class="card"><h2>Large-array STREAM · {e(fmt_bytes(stream[0].get("arrayBytes", 0)))} per array · '
                 f'{e(r["memMode"])}-core</h2><table class="tests">{rows}</table></section>')
     if latency:
         chart = line_chart([(t.get("arrayBytes", 0), t["throughput"]) for t in latency], "Latency",
                            lambda v: f"{v:.1f} ns" if v < 10 else f"{v:.0f} ns", log_y=True)
         rows = "".join(f'<tr><td>{e(fmt_bytes(t.get("arrayBytes", 0)))}</td><td class="num"><b>{t["throughput"]:.2f} ns</b></td></tr>'
                        for t in latency)
-        out += (f'<section class="card wide"><h2>Latency · random pointer chase, one core</h2>{chart}'
+        out += (f'<section class="card"><h2>Latency · random pointer chase, one core</h2>{chart}'
                 f'<details><summary>All {len(latency)} points</summary><table class="tests">{rows}</table></details></section>')
     return out
 
@@ -283,7 +290,7 @@ def score_sections(r: dict) -> str:
             for t in members:
                 body += (f'<tr><td>{e(names[t["id"]])}</td><td class="num">{e(fmt_throughput(t["throughput"], t["unit"]))}</td>'
                          f'<td class="num"><b>{fmt_score(t["score"])}</b></td></tr>')
-        out += f'<section class="card wide"><h2>{e(label)}</h2><table class="tests">{body}</table></section>'
+        out += f'<section class="card"><h2>{e(label)}</h2><table class="tests">{body}</table></section>'
     return out
 
 
@@ -323,13 +330,19 @@ def result_page(r: dict) -> str:
     optimized = ('<p class="note">Optimized result: Score Builder keeps the best of many runs per workload. '
                  'Listed separately from single runs.</p>' if r["board"] == "optimized" else "")
     body = f"""<p class="crumbs"><a href="../index.html#{e(r['board'])}">← all {e(board_label)} results</a></p>
-<div class="hero"><div class="hero-img">{picture(r, 1, True)}</div><div class="hero-text">
+<div class="result">
+<div class="result-main">
 <h1>{e(r['device'])}</h1><p class="sub">{e(r['sub'])}</p><p class="sub">{status_badge(r)} {tags}</p>
-<div class="scores">{headline_scores(r)}</div></div></div>{optimized}
-<div class="grid">{sections}
+<div class="scores">{headline_scores(r)}</div>{optimized}
+{sections}
+</div>
+<aside class="result-side">
+<div class="photo-card">{picture(r, 1, True)}</div>
 <section class="card"><h2>Device</h2><dl>{dl(facts)}</dl></section>
 <section class="card"><h2>Verification</h2><dl>{dl(verification)}</dl>
-<p><a class="button" href="../files/{e(r['id'])}.insomniac.json" download>Download result file</a></p></section></div>"""
+<p><a class="button" href="../files/{e(r['id'])}.insomniac.json" download>Download result file</a></p></section>
+</aside>
+</div>"""
     return page(title, body, depth=1)
 
 
@@ -358,7 +371,7 @@ hardware-backed signature. <b>Checked</b>: desktops and older phones; engine pro
 <p id="empty" class="sub" hidden>No results match.</p>
 <script id="data" type="application/json">{data}</script>
 <script id="placeholders" type="application/json">{placeholders}</script>
-<script src="list.js"></script>"""
+<script src="list.js?v={ASSET_VERSION}"></script>"""
     return page("Insomniac results", body)
 
 
@@ -371,7 +384,7 @@ def main() -> None:
         shutil.rmtree(out)
     (out / "r").mkdir(parents=True)
     (out / "files").mkdir()
-    for asset in ("style.css", "list.js", "icon.svg", "potato.svg"):
+    for asset in ("style.css", "list.js", "icon.svg", "potato.webp"):
         shutil.copy(SITE / asset, out / asset)
     if (ROOT / "devices").exists():
         shutil.copytree(ROOT / "devices", out / "devices", ignore=shutil.ignore_patterns("*.json"))

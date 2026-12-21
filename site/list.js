@@ -79,18 +79,24 @@
     });
   }
 
+  // A real podium: 4 2 1 3 5 from left to right, step height by place.
   function podium(rows) {
     const b = boards[board];
     const top = rows.slice().sort((x, y) => y[b.main] - x[b.main]).slice(0, 5);
-    $("podium").innerHTML = top.map((r, i) => `
-      <a class="pod pod-${i + 1}" href="r/${esc(r.id)}.html">
-        <span class="place">${i + 1}</span>
+    const order = [3, 1, 0, 2, 4].filter((i) => i < top.length);
+    $("podium").innerHTML = order.map((i) => {
+      const r = top[i];
+      return `<a class="pod p${i + 1}" href="r/${esc(r.id)}.html">
         <div class="pod-img">${pic(r, true)}</div>
-        <b class="pod-name">${esc(r.device)}</b>
-        <small>${esc(r.sub || r.chip)}</small>
-        <span class="pod-score">${b.fmt(r[b.main])}</span>
-        <small>${esc(b.label)}${r.status === "verified" ? ' · <span class="ok">Verified</span>' : ""}</small>
-      </a>`).join("");
+        <div class="step">
+          <span class="place">${i + 1}</span>
+          <b>${esc(r.device)}</b>
+          <small>${esc(r.sub || r.chip)}</small>
+          <span class="pod-score">${b.fmt(r[b.main])}</span>
+          <small>${esc(b.label)}${r.status === "verified" ? ' · <span class="ok">Verified</span>' : ""}</small>
+        </div>
+      </a>`;
+    }).join("");
     $("podium").hidden = top.length === 0;
   }
 
