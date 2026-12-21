@@ -115,7 +115,15 @@ class ResultsRepo:
         self._git("add", *added)
         self._git("commit", "-m", f"Add result {rid}: {name}")
         if self.push:
-            self._git("push")
+            # the site is also edited from elsewhere: catch up before pushing, retry once on a race
+            for attempt in (1, 2):
+                self._git("pull", "--rebase", "--quiet")
+                try:
+                    self._git("push", "--quiet")
+                    break
+                except RuntimeError:
+                    if attempt == 2:
+                        raise
         return f"{self.site}/r/{rid}.html"
 
     def fetch_device_images(self, report: Report) -> list[str]:
@@ -169,7 +177,9 @@ class ResultsRepo:
             return []
 
     def _git(self, *args: str) -> None:
-        subprocess.run(["git", "-C", str(self.root), *args], check=True, capture_output=True, timeout=120)
+        r = subprocess.run(["git", "-C", str(self.root), *args], capture_output=True, text=True, timeout=120)
+        if r.returncode:
+            raise RuntimeError(f"git {args[0]} failed: {(r.stderr or r.stdout).strip()[-500:]}")
 
 
 # ---------------------------------------------------------------- Telegram
@@ -263,7 +273,7 @@ async def on_choice(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         return
     try:
         url = await asyncio.to_thread(repo.publish, text, report, submitter, user.id if choice == "name" else None)
-    except (OSError, subprocess.SubprocessError) as e:
+    except (OSError, subprocess.SubprocessError, RuntimeError) as e:
         log.error("publishing failed: %s", e)
         await query.edit_message_text("Publishing failed on the server. Please try again later.")
         return
