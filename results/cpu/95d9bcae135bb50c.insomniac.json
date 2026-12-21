@@ -1,0 +1,52 @@
+{
+  "format": "insomniac-result/1",
+  "payload": {
+    "kind": "cpu",
+    "runId": "49f27d1e-bf67-4338-bf26-5e4de9c8c9fb",
+    "createdAt": "2026-12-21T22:35:27Z",
+    "app": {
+      "name": "Insomniac",
+      "version": "0.9.7-results",
+      "versionCode": 90700,
+      "engine": "0.9.7-results",
+      "platform": "android",
+      "frontend": "app"
+    },
+    "device": {
+      "manufacturer": "samsung",
+      "model": "SM-S928B",
+      "soc": "QTI SM8650",
+      "cpu": "qcom",
+      "cores": 8,
+      "os": "Android 15 (API 35)",
+      "gpu": ""
+    },
+    "scoreVersion": "TB-9.5-NOKIA8-SD835",
+    "scores": {"single": 0.000000, "multi": 2151.637647},
+    "tests": [
+      {"phase": "multi", "id": 0, "name": "Video encoding · x264-inspired", "unit": "pixels/s", "throughput": 707953980.595341, "score": 2484.294215, "valid": true},
+      {"phase": "multi", "id": 1, "name": "Min-cost route planning · MCF-inspired", "unit": "solves/s", "throughput": 50078.390452, "score": 2251.220070, "valid": true},
+      {"phase": "multi", "id": 2, "name": "AES-256 CTR · hardware AES where available", "unit": "bytes/s", "throughput": 1026433949.767043, "score": 77.664694, "valid": true},
+      {"phase": "multi", "id": 3, "name": "Ray tracing · POV-Ray-inspired", "unit": "pixels/s", "throughput": 118888091.330952, "score": 2783.449607, "valid": true},
+      {"phase": "multi", "id": 4, "name": "Molecular dynamics · NAMD-inspired", "unit": "pair interactions/s", "throughput": 1435952978.158814, "score": 2567.030924, "valid": true},
+      {"phase": "multi", "id": 5, "name": "FP32 lattice fluid simulation · LBM-inspired", "unit": "FP32 lattice-cell updates/s", "throughput": 95680138.309590, "score": 3594.632791, "valid": true},
+      {"phase": "multi", "id": 6, "name": "Tensor-field evolution · BSSN-inspired", "unit": "field-cell updates/s", "throughput": 261034340.635578, "score": 3406.291554, "valid": true},
+      {"phase": "multi", "id": 7, "name": "Finite-element tomography solver · Parest-inspired", "unit": "finite-element DOF iterations/s", "throughput": 584122108.719197, "score": 10284.716995, "valid": true},
+      {"phase": "multi", "id": 8, "name": "Discrete-event network simulation · OMNeT++-inspired", "unit": "network events/s", "throughput": 48237172.288872, "score": 1701.614204, "valid": true},
+      {"phase": "multi", "id": 9, "name": "High-compression data pipeline · XZ-class", "unit": "input bytes/s (DEFLATE round-trip)", "throughput": 116968873.373515, "score": 632.710391, "valid": true}
+    ],
+    "settings": {"cooldownSeconds": 4.000000}
+  },
+  "proof": {"proofVersion":1,"seed":"95d9bcae135bb50cd647671625264a43ae82814d8867d27b285afbeee63462a0","workloads":[{"id":0,"iterations":4,"units":675840,"digest":"8ea9c2efc21878d1"},{"id":1,"iterations":400,"units":400,"digest":"36ae31d6e461e0d0"},{"id":2,"iterations":2000,"units":131072000,"digest":"b103ca064091d756"},{"id":3,"iterations":8,"units":294912,"digest":"a3c2bccf2e5e8000"},{"id":4,"iterations":8,"units":440064,"digest":"825c957ef031b362"},{"id":5,"iterations":4,"units":129024,"digest":"b15affdb91b40a9e"},{"id":6,"iterations":4,"units":549120,"digest":"b0fc4e7d392c30c0"},{"id":7,"iterations":4,"units":2882880,"digest":"dac239a7a0664a44"},{"id":8,"iterations":400,"units":102400,"digest":"78412ccc05741c47"},{"id":9,"iterations":4,"units":3145728,"digest":"d2c7ddf743f00000"}],"ms":897},
+  "attestation": {
+    "alg": "SHA256withECDSA",
+    "signature": "MEUCICkK4lcjswifNH3pjtHH2l5S1MJdNX4EykwWdPVuxFtoAiEA0w4IrYwk0Bo8qPS6Dj8YvTOZ0BouajwFj+uXyRAfXJQ=",
+    "strongBox": true,
+    "chain": [
+      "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"
+    ]
+  }
+}

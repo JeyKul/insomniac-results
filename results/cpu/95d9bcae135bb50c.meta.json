@@ -1,0 +1,25 @@
+{
+  "id": "95d9bcae135bb50c",
+  "runId": "49f27d1e-bf67-4338-bf26-5e4de9c8c9fb",
+  "kind": "cpu",
+  "status": "verified",
+  "tags": [
+    "partial run",
+    "StrongBox",
+    "debug build"
+  ],
+  "submitter": "@JeyKul",
+  "telegramId": 706488778,
+  "publishedAt": "2026-12-21T22:45:18Z",
+  "attestation": {
+    "security_level": "strongbox",
+    "strongbox": true,
+    "device_locked": true,
+    "boot_state": "verified",
+    "signer": "debug",
+    "os_version": 150000,
+    "os_patch_level": 202508,
+    "debug_build": true
+  },
+  "notes": []
+}
