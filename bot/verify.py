@@ -33,6 +33,9 @@ CPU_REFERENCE = [227977500.0, 17796.0, 10572978750.0, 34170000.0, 447506250.0,
 CPU_SECTIONS = {"integer": ([0, 1, 8, 9], 0.48), "float": ([3, 4, 5, 6, 7], 0.48), "crypto": ([2], 0.04)}
 # GPU-0.2: Galaxy S24 Ultra (Vulkan) = 1000 points; gpu/src/gpu_shared.hpp.
 GPU_SCORE_VERSION = "GPU-0.2"
+# OpenGL ES 3.0 / OpenGL 3.3 ("opengl3"): no compute shaders, five tests, scored separately.
+GPU_GL3_SCORE_VERSION = "GPU-0.2-GL3"
+GPU_GL3_TESTS = [0, 1, 2, 4, 5]
 GPU_REFERENCE = [894.6e6, 73.37e9, 189.5e6, 21.11e9, 128.6e9, 95.76]
 GPU_TESTS = ["geometry", "texture", "shader", "compute", "bandwidth", "scene"]
 
@@ -61,7 +64,7 @@ class Report:
 
     def headline(self) -> str:
         if self.kind == "gpu":
-            api = {"vulkan": "Vulkan", "opengl": "OpenGL"}.get(self.api or "", self.api or "")
+            api = {"vulkan": "Vulkan", "opengl": "OpenGL", "opengl3": "OpenGL 3"}.get(self.api or "", self.api or "")
             return f"GPU {self.scores.get('gpu', 0):.0f} ({api})"
         parts = []
         if self.scores.get("single"):
@@ -138,13 +141,16 @@ def check_scores(p: dict) -> list[str]:
             if not close(claimed, total):
                 raise VerifyError(f"{phase}-core score {claimed:.1f} does not match its workloads ({total:.1f})")
     elif kind == "gpu":
-        if p.get("scoreVersion") != GPU_SCORE_VERSION:
-            raise VerifyError(f"unsupported GPU score version {p.get('scoreVersion')}")
-        if p.get("api") not in ("vulkan", "opengl"):
-            raise VerifyError("unknown GPU API")
+        version, api = p.get("scoreVersion"), p.get("api")
+        if version == GPU_SCORE_VERSION and api in ("vulkan", "opengl"):
+            expected_ids = list(range(6))
+        elif version == GPU_GL3_SCORE_VERSION and api == "opengl3":
+            expected_ids = GPU_GL3_TESTS
+        else:
+            raise VerifyError(f"unsupported GPU score version / API ({version}, {api})")
         rows = {t["id"]: t for t in tests if t.get("phase") == "gpu"}
-        if sorted(rows) != list(range(6)):
-            raise VerifyError("GPU run does not have all six tests")
+        if sorted(rows) != expected_ids:
+            raise VerifyError("GPU run does not have the expected tests")
         per = []
         for i, t in sorted(rows.items()):
             expected = 1000.0 * float(t["throughput"]) / GPU_REFERENCE[i]

@@ -147,7 +147,10 @@ def result_page(r: dict) -> str:
     title = f"{r['device']} · " + ("GPU " + fmt_score(r["gpuScore"]) if r["kind"] == "gpu"
                                   else f"CPU {fmt_score(r['single'])} / {fmt_score(r['multi'])}")
     if r["kind"] == "gpu":
-        big = f'<div class="score"><span>GPU · {e(r["api"].replace("opengl", "OpenGL").replace("vulkan", "Vulkan"))}</span><b>{fmt_score(r["gpuScore"])}</b></div>'
+        api = {"vulkan": "Vulkan", "opengl": "OpenGL ES" if r["platform"] == "android" else "OpenGL",
+               "opengl3": "OpenGL ES 3.0" if r["platform"] == "android" else "OpenGL 3.3"}.get(r["api"], r["api"])
+        note = " · 5 tests, no compute" if r["api"] == "opengl3" else ""
+        big = f'<div class="score"><span>GPU · {e(api)}{e(note)}</span><b>{fmt_score(r["gpuScore"])}</b></div>'
         groups = {"Graphics": [0, 1, 2], "Compute & memory": [3, 4], "Scene": [5]}
         names, phases = GPU_NAMES, [("gpu", "GPU")]
     else:
@@ -207,7 +210,7 @@ score checks.</p>
   <input id="q" type="search" placeholder="Search device, chip, CPU, GPU, submitter…">
   <select id="platform"><option value="">All platforms</option><option value="android">Android</option><option value="windows">Windows</option><option value="linux">Linux</option></select>
   <select id="status"><option value="">Verified + checked</option><option value="verified">Verified only</option><option value="checked">Checked only</option></select>
-  <select id="api" class="gpu-only"><option value="">Vulkan + OpenGL</option><option value="vulkan">Vulkan</option><option value="opengl">OpenGL</option></select>
+  <select id="api" class="gpu-only"><option value="">All APIs</option><option value="vulkan">Vulkan</option><option value="opengl">OpenGL / ES 3.1</option><option value="opengl3">OpenGL 3.3 / ES 3.0 (5 tests)</option></select>
   <select id="tag"><option value="">All tags</option><option value="unlocked bootloader">Unlocked bootloader</option><option value="!unlocked bootloader">Locked bootloader</option></select>
   <label class="check"><input id="best" type="checkbox"> Best per device</label>
 </div>

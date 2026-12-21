@@ -31,7 +31,8 @@
 
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const score = (v) => (!v ? "—" : v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString("en-US"));
-  const api = (v) => ({ vulkan: "Vulkan", opengl: "OpenGL" })[v] || "";
+  const api = (v, platform) => ({ vulkan: "Vulkan", opengl: platform === "android" ? "OpenGL ES" : "OpenGL",
+    opengl3: platform === "android" ? "OpenGL ES 3.0" : "OpenGL 3.3" })[v] || "";
   const platform = (v) => ({ android: "Android", windows: "Windows", linux: "Linux" })[v] || v;
 
   function filtered() {
@@ -75,7 +76,7 @@
         case "rank": return `<td class="rank">${i + 1}</td>`;
         case "device": return `<td class="dev"><b>${esc(r.device)}</b><small>${esc(r.chip || r.cpu)}${kind === "gpu" && r.gpu ? " · " + esc(r.gpu) : ""}</small></td>`;
         case "status": return `<td><span class="badge ${esc(r.status)}">${r.status === "verified" ? "Verified" : "Checked"}</span>${r.tags.includes("unlocked bootloader") ? '<span class="tag">unlocked</span>' : ""}</td>`;
-        case "api": return `<td>${api(r.api)}</td>`;
+        case "api": return `<td>${api(r.api, r.platform)}</td>`;
         case "platform": return `<td class="hide-small">${esc(platform(r.platform))}</td>`;
         case "submitter": return `<td class="hide-small">${esc(r.submitter || "anonymous")}</td>`;
         case "createdAt": return `<td class="hide-small">${esc(r.createdAt.slice(0, 10))}</td>`;
