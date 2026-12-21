@@ -217,6 +217,10 @@ async def on_document(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
         log.error("verification unavailable: %s", e)
         await update.message.reply_text("Verification is unavailable right now. Please try again later.")
         return
+    except Exception:  # noqa: BLE001 - a checker bug must not leave the sender without an answer
+        log.exception("verification crashed")
+        await update.message.reply_text("Verification failed with an internal error. Please try again later.")
+        return
     if repo.known(report):
         await update.message.reply_text("This result has already been published.")
         return

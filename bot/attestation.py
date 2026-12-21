@@ -21,6 +21,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
 KEY_DESCRIPTION_OID = x509.ObjectIdentifier("1.3.6.1.4.1.11129.2.1.17")
+KEY_DESCRIPTION_DER = bytes.fromhex("2b06010401d679020111")  # that OID, DER-encoded
 PACKAGE = "dev.nightshot.throughputbench"
 SECURITY_LEVELS = {0: "software", 1: "tee", 2: "strongbox"}
 BOOT_STATES = {0: "verified", 1: "self-signed", 2: "unverified", 3: "failed"}
@@ -147,6 +148,21 @@ class AttestationResult:
     debug_build: bool
 
 
+def _raw_extension(cert: x509.Certificate, oid_der: bytes) -> bytes | None:
+    """extnValue of one extension, read from the raw TBSCertificate. Some devices put
+    an extension in the leaf that cryptography refuses to parse (and then refuses
+    cert.extensions as a whole), so the attestation extension is found by hand."""
+    (tbs,) = der_items(cert.tbs_certificate_bytes)
+    for item in der_items(tbs.value):
+        if item.cls == 2 and item.tag == 3:              # [3] EXPLICIT Extensions
+            (exts,) = der_items(item.value)
+            for e in der_items(exts.value):
+                parts = der_items(e.value)
+                if parts and parts[0].tag == 6 and parts[0].value == oid_der:
+                    return parts[-1].value               # OCTET STRING extnValue
+    return None
+
+
 def verify_attestation(att: dict, payload: bytes, root_keys: list[bytes], release_signers: set[str],
                        debug_signers: set[str] = frozenset()) -> AttestationResult:
     """Raises AttestationError unless the chain, the KeyDescription and the payload signature are valid."""
@@ -167,10 +183,15 @@ def verify_attestation(att: dict, payload: bytes, root_keys: list[bytes], releas
 
     leaf = chain[0]
     try:
-        ext = leaf.extensions.get_extension_for_oid(KEY_DESCRIPTION_OID).value.value
-    except x509.ExtensionNotFound as e:
-        raise AttestationError("leaf certificate has no key attestation extension") from e
-    kd = parse_key_description(ext)
+        ext = _raw_extension(leaf, KEY_DESCRIPTION_DER)
+    except (IndexError, ValueError) as e:
+        raise AttestationError(f"malformed leaf certificate: {e}") from e
+    if ext is None:
+        raise AttestationError("leaf certificate has no key attestation extension")
+    try:
+        kd = parse_key_description(ext)
+    except (IndexError, ValueError) as e:
+        raise AttestationError(f"malformed key attestation extension: {e}") from e
     if kd.security_level not in ("tee", "strongbox"):
         raise AttestationError(f"key is not hardware-backed ({kd.security_level})")
     if kd.challenge != hashlib.sha256(payload).digest():
