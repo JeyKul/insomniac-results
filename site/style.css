@@ -70,3 +70,50 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .button { display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; }
 .button:hover { text-decoration: none; opacity: .9; }
 @media (max-width: 600px) { .hide-small { display: none; } .score b { font-size: 30px; } }
+
+/* ---- podium (top 5) */
+.podium { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 6px 0 16px; align-items: end; }
+.pod { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px;
+       background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 10px 12px; color: var(--text); }
+.pod:hover { text-decoration: none; border-color: var(--accent); }
+.pod-1 { border: 2px solid var(--accent); box-shadow: 0 6px 24px color-mix(in srgb, var(--accent) 18%, transparent); }
+.pod .place { position: absolute; top: 8px; left: 10px; font-weight: 800; color: var(--muted); }
+.pod-1 .place { color: var(--accent); }
+.pod-img { width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+.pod-img .dev-img { width: 100%; height: 100%; object-fit: contain; }
+.pod-img .ph { width: 62%; height: 62%; }
+.pod-name { font-size: 14px; line-height: 1.25; }
+.pod small { color: var(--muted); font-size: 12px; }
+.pod-score { font-size: 24px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; margin-top: 4px; }
+.pod-1 .pod-score { font-size: 28px; }
+.ok { color: var(--verified); font-weight: 700; }
+@media (max-width: 760px) {
+  .podium { grid-template-columns: repeat(5, 150px); overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+  .pod { scroll-snap-align: start; }
+}
+
+/* ---- device pictures */
+.ph { fill: var(--surface-2); stroke: var(--muted); stroke-width: 1.6; }
+.ph .screen { fill: var(--bg); stroke: none; }
+.list .dev { display: flex; align-items: center; gap: 10px; }
+.list .thumb { flex: 0 0 40px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+.list .thumb .dev-img { width: 40px; height: 40px; object-fit: contain; }
+.list .thumb .ph { width: 34px; height: 34px; }
+.hero { display: flex; gap: 20px; align-items: center; margin-bottom: 8px; }
+.hero-img { flex: 0 0 160px; height: 160px; display: flex; align-items: center; justify-content: center;
+            background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+.hero-img .dev-img { width: 140px; height: 140px; object-fit: contain; }
+.hero-img .ph { width: 90px; height: 90px; }
+.hero-text { min-width: 0; }
+@media (max-width: 600px) { .hero { flex-direction: column; align-items: flex-start; } .hero-img { flex-basis: auto; width: 120px; height: 120px; } }
+.note { background: color-mix(in srgb, var(--accent-2) 12%, transparent); border-radius: 12px; padding: 10px 14px; }
+
+/* ---- memory charts */
+.chart { width: 100%; height: auto; display: block; margin: 4px 0 8px; }
+.chart .grid line { stroke: var(--line); }
+.chart text { fill: var(--muted); font-size: 11px; }
+.chart path { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.chart .dots circle { fill: var(--accent); }
+details summary { cursor: pointer; color: var(--muted); margin-top: 6px; }
+.barcell { width: 55%; padding-right: 10px; }
+.hbar { display: block; height: 10px; border-radius: 5px; background: var(--accent); opacity: .85; }

@@ -9,6 +9,9 @@ it never ends up in the repository or in the config.
 from __future__ import annotations
 
 import argparse
+import re
+import urllib.parse
+import urllib.request
 import asyncio
 import json
 import logging
@@ -36,6 +39,9 @@ DEFAULT_CONFIG = {
     "site_url": "https://jeykul.github.io/insomniac-results",
     "push": True,                             # git push after each published result
     "allow_debug": False,                     # accept debug-signed Android builds (testing only)
+    # Samsung_Device_Image instance that can reach Samsung (e.g. behind a VPN);
+    # empty: no product photos, the site shows placeholders.
+    "device_image_api": "",
 }
 
 
@@ -57,6 +63,7 @@ def escape(text: str) -> str:
 class ResultsRepo:
     def __init__(self, cfg: dict):
         self.root = Path(cfg["results_repo"])
+        self.image_api = cfg.get("device_image_api", "").rstrip("/")
         self.push = cfg["push"]
         self.site = cfg["site_url"].rstrip("/")
 
@@ -92,6 +99,7 @@ class ResultsRepo:
             "id": rid,
             "runId": report.run_id,
             "kind": report.kind,
+            "mode": report.mode,
             "status": report.status,
             "tags": report.tags,
             "submitter": submitter,
@@ -102,11 +110,63 @@ class ResultsRepo:
         }
         (folder / f"{rid}.meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
         name = f"{report.kind} {report.headline()} · {report.device_name()}"
-        self._git("add", str(folder / f"{rid}.insomniac.json"), str(folder / f"{rid}.meta.json"))
+        added = [str(folder / f"{rid}.insomniac.json"), str(folder / f"{rid}.meta.json")]
+        added += self.fetch_device_images(report)
+        self._git("add", *added)
         self._git("commit", "-m", f"Add result {rid}: {name}")
         if self.push:
             self._git("push")
         return f"{self.site}/r/{rid}.html"
+
+    def fetch_device_images(self, report: Report) -> list[str]:
+        """Official Samsung product photos (330 px, 120 px) for this model and
+        colour, downloaded once into devices/ through the Samsung_Device_Image
+        API. Any failure just leaves the site's placeholder; the next result
+        from this model tries again."""
+        d = report.device
+        model = str(d.get("model", ""))
+        if not self.image_api or report.platform != "android" or str(d.get("manufacturer", "")).lower() != "samsung":
+            return []
+        if not re.fullmatch(r"[A-Z]{2}-[A-Z0-9]{3,8}", model):
+            return []
+        color = str(d.get("color", "") or "")
+        color = color if re.fullmatch(r"[A-Z]{2}", color) else ""
+        folder = self.root / "devices"
+        stem = f"{model}_{color or 'default'}"
+        targets = {"large": folder / f"{stem}.png", "small": folder / f"{stem}_small.png", "info": folder / f"{stem}.json"}
+        if all(p.exists() for p in targets.values()):
+            return []
+        try:
+            query = urllib.parse.urlencode({"model": model, **({"color": color} if color else {})})
+            with urllib.request.urlopen(f"{self.image_api}/api/product?{query}", timeout=60) as r:
+                info = json.loads(r.read())
+            if info.get("error") or not info.get("images"):
+                log.warning("no product images for %s %s: %s", model, color, info.get("error", "none"))
+                return []
+            # Image types: 1 = 330x330, 2 = 180x180, 3 = 120x120; urls are relative to the API.
+            by_type = {}
+            for img in info["images"]:
+                url = str(img.get("url", ""))
+                by_type[str(img.get("type", ""))] = url if url.startswith("http") else f"{self.image_api}/{url.lstrip('/')}"
+            large = by_type.get("1") or next(iter(by_type.values()))
+            small = by_type.get("3") or large
+            folder.mkdir(exist_ok=True)
+            for key, url in (("large", large), ("small", small)):
+                with urllib.request.urlopen(url, timeout=60) as r:
+                    data = r.read()
+                if not data.startswith(b"\x89PNG"):
+                    raise ValueError("not a PNG")
+                targets[key].write_bytes(data)
+            targets["info"].write_text(json.dumps({
+                "model": model, "color": info.get("color") or color, "marketingName": info.get("marketingName", ""),
+                "source": "Samsung (official product image)"}, indent=2) + "\n", encoding="utf-8")
+            log.info("product images for %s %s", model, color or "default")
+            return [str(p) for p in targets.values()]
+        except (OSError, ValueError) as e:
+            log.warning("product images for %s %s failed: %s", model, color, e)
+            for p in targets.values():
+                p.unlink(missing_ok=True)
+            return []
 
     def _git(self, *args: str) -> None:
         subprocess.run(["git", "-C", str(self.root), *args], check=True, capture_output=True, timeout=120)

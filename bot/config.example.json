@@ -4,5 +4,6 @@
   "results_repo": "~/Projects/insomniac-results",
   "site_url": "https://jeykul.github.io/insomniac-results",
   "push": true,
-  "allow_debug": false
+  "allow_debug": false,
+  "device_image_api": ""
 }

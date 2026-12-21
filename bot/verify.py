@@ -39,6 +39,8 @@ GPU_GL3_TESTS = [0, 1, 2, 4, 5]
 GPU_REFERENCE = [894.6e6, 73.37e9, 189.5e6, 21.11e9, 128.6e9, 95.76]
 GPU_TESTS = ["geometry", "texture", "shader", "compute", "bandwidth", "scene"]
 
+MEMORY_SCORE_VERSION = "MEM-TB-6.3"
+
 MAX_AGE = timedelta(days=30)
 TOLERANCE = 2e-3  # relative; files carry 6 decimals
 
@@ -50,7 +52,8 @@ class VerifyError(Exception):
 @dataclass
 class Report:
     status: str                      # verified, checked
-    kind: str
+    kind: str                        # cpu, gpu, memory
+    mode: str
     run_id: str
     seed: str
     platform: str
@@ -63,6 +66,14 @@ class Report:
     notes: list[str] = field(default_factory=list)
 
     def headline(self) -> str:
+        if self.kind == "memory":
+            parts = []
+            if self.scores.get("streamTriad"):
+                parts.append(f"TRIAD {self.scores['streamTriad'] / 1e9:.1f} GB/s ({self.mode}-core)")
+            if self.scores.get("latencyLargestNs"):
+                parts.append(f"DRAM latency {self.scores['latencyLargestNs']:.0f} ns")
+            return " · ".join(parts) or "Memory"
+        prefix = "Optimized · " if self.mode == "optimized" else ""
         if self.kind == "gpu":
             api = {"vulkan": "Vulkan", "opengl": "OpenGL", "opengl3": "OpenGL 3"}.get(self.api or "", self.api or "")
             return f"GPU {self.scores.get('gpu', 0):.0f} ({api})"
@@ -71,7 +82,7 @@ class Report:
             parts.append(f"Single-core {self.scores['single']:.0f}")
         if self.scores.get("multi"):
             parts.append(f"Multi-core {self.scores['multi']:.0f}")
-        return " · ".join(parts)
+        return prefix + " · ".join(parts)
 
     def device_name(self) -> str:
         d = self.device
@@ -161,9 +172,41 @@ def check_scores(p: dict) -> list[str]:
             per.append(expected)
         if not close(float(scores.get("gpu", 0) or 0), geomean(per)):
             raise VerifyError("GPU score does not match its tests")
+    elif kind == "memory":
+        check_memory(p, tests, scores)
     else:
         raise VerifyError(f"unknown result kind {kind!r}")
     return notes
+
+
+def check_memory(p: dict, tests: list, scores: dict) -> None:
+    """Every summary value must equal what the measurements say."""
+    if p.get("scoreVersion") != MEMORY_SCORE_VERSION:
+        raise VerifyError(f"unsupported memory version {p.get('scoreVersion')}")
+    if p.get("mode") not in ("multi", "single"):
+        raise VerifyError("memory run without a mode")
+    if not tests:
+        raise VerifyError("memory run without measurements")
+    for t in tests:
+        if t.get("category") not in ("CACHE", "STREAM", "LATENCY") or not (float(t.get("throughput", 0)) > 0):
+            raise VerifyError("malformed memory measurement")
+    expected = {}
+    for t in tests:
+        if t["category"] == "STREAM":
+            expected["stream" + str(t["kernel"]).capitalize()] = float(t["throughput"])
+    cache = [float(t["throughput"]) for t in tests if t["category"] == "CACHE"]
+    if cache:
+        expected["cachePeak"] = max(cache)
+    latency = sorted((t for t in tests if t["category"] == "LATENCY"), key=lambda t: int(t.get("arrayBytes", 0)))
+    if latency:
+        expected["latencySmallestNs"] = float(latency[0]["throughput"])
+        expected["latencyLargestNs"] = float(latency[-1]["throughput"])
+    claimed = {k: float(v) for k, v in scores.items()}
+    if set(claimed) != set(expected):
+        raise VerifyError("memory summary does not list the measured values")
+    for k, v in expected.items():
+        if not close(claimed[k], v):
+            raise VerifyError(f"memory summary {k} does not match its measurement")
 
 
 def check_time(p: dict, now: datetime) -> None:
@@ -205,11 +248,18 @@ def verify_text(text: str, cli: Path, allow_debug: bool = False, now: datetime |
     check_proof(doc, seed, cli)
 
     app = p.get("app", {})
-    report = Report(status="checked", kind=p["kind"], run_id=str(p.get("runId", "")), seed=seed,
+    mode = str(p.get("mode", "standard"))
+    if p["kind"] in ("cpu", "gpu") and mode not in ("standard", "optimized"):
+        raise VerifyError(f"unknown mode {mode!r}")
+    if p["kind"] == "gpu" and mode != "standard":
+        raise VerifyError("optimized GPU results do not exist")
+    report = Report(status="checked", kind=p["kind"], mode=mode, run_id=str(p.get("runId", "")), seed=seed,
                     platform=app.get("platform", ""), device=p.get("device", {}), scores=p["scores"],
                     score_version=p["scoreVersion"], api=p.get("api"), notes=notes)
     if p["kind"] == "cpu" and not (p["scores"].get("single") and p["scores"].get("multi")):
         report.tags.append("partial run")
+    if mode == "optimized":
+        report.tags.append("Score Builder")
 
     att = doc.get("attestation")
     if app.get("platform") == "android" and att:
