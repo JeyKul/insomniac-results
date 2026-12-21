@@ -12,3 +12,11 @@ https://jeykul.github.io/insomniac-results/.
 
 How results are verified: [RESULT_FORMAT.md](https://github.com/JeyKul/insomniac/blob/main/docs/RESULT_FORMAT.md).
 Results are added by the bot only; files are never edited by hand.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `results/` | published results (added by the bot only) |
+| `site/` | website generator, styles, list script |
+| `bot/` | the Telegram bot that verifies and publishes results ([bot/README.md](bot/README.md)) |
