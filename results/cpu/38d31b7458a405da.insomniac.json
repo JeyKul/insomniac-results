@@ -1,0 +1,51 @@
+{
+  "format": "insomniac-result/1",
+  "payload": {
+    "kind": "cpu",
+    "runId": "2f2ce68a-33df-4b41-9060-38275c490a22",
+    "createdAt": "2026-12-21T23:00:44Z",
+    "app": {
+      "name": "Insomniac",
+      "version": "0.9.7-alpha.2",
+      "versionCode": 90702,
+      "engine": "0.9.7-alpha.2",
+      "platform": "android",
+      "frontend": "app"
+    },
+    "device": {
+      "manufacturer": "samsung",
+      "model": "SM-A510F",
+      "soc": "samsungexynos7580",
+      "cpu": "samsungexynos7580",
+      "cores": 8,
+      "os": "Android 5.1.1 (API 22)",
+      "gpu": ""
+    },
+    "scoreVersion": "TB-9.5-NOKIA8-SD835",
+    "scores": {"single": 38.179762, "multi": 256.688350},
+    "tests": [
+      {"phase": "multi", "id": 0, "name": "Video encoding · x264-inspired", "unit": "pixels/s", "throughput": 22684119.661848, "score": 79.601258, "valid": true},
+      {"phase": "multi", "id": 1, "name": "Min-cost route planning · MCF-inspired", "unit": "solves/s", "throughput": 9843.644005, "score": 442.510407, "valid": true},
+      {"phase": "multi", "id": 2, "name": "AES-256 CTR · hardware AES where available", "unit": "bytes/s", "throughput": 2787399153.200750, "score": 210.907387, "valid": true},
+      {"phase": "multi", "id": 3, "name": "Ray tracing · POV-Ray-inspired", "unit": "pixels/s", "throughput": 15786695.648492, "score": 369.603644, "valid": true},
+      {"phase": "multi", "id": 4, "name": "Molecular dynamics · NAMD-inspired", "unit": "pair interactions/s", "throughput": 185729714.651550, "score": 332.026138, "valid": true},
+      {"phase": "multi", "id": 5, "name": "FP32 lattice fluid simulation · LBM-inspired", "unit": "FP32 lattice-cell updates/s", "throughput": 4099346.846078, "score": 154.009462, "valid": true},
+      {"phase": "multi", "id": 6, "name": "Tensor-field evolution · BSSN-inspired", "unit": "field-cell updates/s", "throughput": 19501019.437875, "score": 254.472870, "valid": true},
+      {"phase": "multi", "id": 7, "name": "Finite-element tomography solver · Parest-inspired", "unit": "finite-element DOF iterations/s", "throughput": 14589167.485198, "score": 256.873446, "valid": true},
+      {"phase": "multi", "id": 8, "name": "Discrete-event network simulation · OMNeT++-inspired", "unit": "network events/s", "throughput": 10617698.198763, "score": 374.549859, "valid": true},
+      {"phase": "multi", "id": 9, "name": "High-compression data pipeline · XZ-class", "unit": "input bytes/s (DEFLATE round-trip)", "throughput": 59806222.750534, "score": 323.505027, "valid": true},
+      {"phase": "single", "id": 0, "name": "Video encoding · x264-inspired", "unit": "pixels/s", "throughput": 3021925.271235, "score": 10.604293, "valid": true},
+      {"phase": "single", "id": 1, "name": "Min-cost route planning · MCF-inspired", "unit": "solves/s", "throughput": 1337.043788, "score": 60.105362, "valid": true},
+      {"phase": "single", "id": 2, "name": "AES-256 CTR · hardware AES where available", "unit": "bytes/s", "throughput": 416244932.105509, "score": 31.494998, "valid": true},
+      {"phase": "single", "id": 3, "name": "Ray tracing · POV-Ray-inspired", "unit": "pixels/s", "throughput": 2148518.174907, "score": 50.301860, "valid": true},
+      {"phase": "single", "id": 4, "name": "Molecular dynamics · NAMD-inspired", "unit": "pair interactions/s", "throughput": 26190885.191726, "score": 46.821040, "valid": true},
+      {"phase": "single", "id": 5, "name": "FP32 lattice fluid simulation · LBM-inspired", "unit": "FP32 lattice-cell updates/s", "throughput": 564432.989787, "score": 21.205334, "valid": true},
+      {"phase": "single", "id": 6, "name": "Tensor-field evolution · BSSN-inspired", "unit": "field-cell updates/s", "throughput": 4152675.573536, "score": 54.189130, "valid": true},
+      {"phase": "single", "id": 7, "name": "Finite-element tomography solver · Parest-inspired", "unit": "finite-element DOF iterations/s", "throughput": 2080542.827534, "score": 36.632399, "valid": true},
+      {"phase": "single", "id": 8, "name": "Discrete-event network simulation · OMNeT++-inspired", "unit": "network events/s", "throughput": 1419412.786075, "score": 50.071197, "valid": true},
+      {"phase": "single", "id": 9, "name": "High-compression data pipeline · XZ-class", "unit": "input bytes/s (DEFLATE round-trip)", "throughput": 11179280.239554, "score": 60.471188, "valid": true}
+    ],
+    "settings": {"cooldownSeconds": 4.000000}
+  },
+  "proof": {"proofVersion":1,"seed":"38d31b7458a405da484437df2b87d0052ce6e8df6dd83b0151ae90b73a41adc9","workloads":[{"id":0,"iterations":4,"units":675840,"digest":"36d293cc2c8c493d"},{"id":1,"iterations":400,"units":400,"digest":"36ae31d6e461e0d0"},{"id":2,"iterations":2000,"units":131072000,"digest":"a84f68f1e1cd541e"},{"id":3,"iterations":8,"units":294912,"digest":"a3c2bccf2e5e8000"},{"id":4,"iterations":8,"units":440064,"digest":"825c95a30568ec29"},{"id":5,"iterations":4,"units":129024,"digest":"8e37fa9fbd17d11f"},{"id":6,"iterations":4,"units":549120,"digest":"d91ccd1dd2b60c2c"},{"id":7,"iterations":4,"units":2882880,"digest":"1e2e603fadac64a4"},{"id":8,"iterations":400,"units":102400,"digest":"d6f1f818d148635c"},{"id":9,"iterations":4,"units":3145728,"digest":"d2c7ddf743f00000"}],"ms":3400}
+}

@@ -1,0 +1,14 @@
+{
+  "id": "38d31b7458a405da",
+  "runId": "2f2ce68a-33df-4b41-9060-38275c490a22",
+  "kind": "cpu",
+  "status": "checked",
+  "tags": [],
+  "submitter": "@durmiss",
+  "telegramId": 5696892196,
+  "publishedAt": "2026-12-21T23:01:03Z",
+  "attestation": null,
+  "notes": [
+    "this phone cannot attest keys in hardware: proof only"
+  ]
+}
