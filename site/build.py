@@ -192,7 +192,7 @@ def page(title: str, body: str, depth: int = 0) -> str:
 <title>{e(title)}</title><link rel="stylesheet" href="{up}style.css?v={ASSET_VERSION}"><link rel="icon" href="{up}icon.svg"></head>
 <body><header class="top"><a class="brand" href="{up}index.html"><img src="{up}icon.svg" alt="">Insomniac results</a></header>
 <main>{body}</main>
-<footer>Results are submitted through the Insomniac Telegram bot and checked before publishing.
+<footer>Results are submitted through the Insomniac Telegram bot <a href="https://t.me/ins0_mniacbot">@ins0_mniacbot</a> and checked before publishing.
 <a href="https://github.com/JeyKul/insomniac/blob/main/docs/RESULT_FORMAT.md">How verification works</a>.
 Samsung product images © Samsung Electronics.
 <a href="https://www.magnific.com/free-psd/single-yellow-potato-closeup-studio-shot_409862634.htm">Potato image by tohamina on Magnific</a>.</footer>
