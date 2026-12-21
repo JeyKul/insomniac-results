@@ -1,0 +1,62 @@
+{
+  "format": "insomniac-result/1",
+  "payload": {
+    "kind": "cpu",
+    "runId": "8926bf12-4e55-475b-a4fb-4c32bb6f200a",
+    "createdAt": "2026-12-21T23:33:34Z",
+    "app": {
+      "name": "Insomniac",
+      "version": "0.9.7-alpha.3",
+      "versionCode": 90703,
+      "engine": "0.9.7-alpha.3",
+      "platform": "android",
+      "frontend": "app"
+    },
+    "device": {
+      "manufacturer": "HUAWEI",
+      "model": "LLD-L31",
+      "soc": "hi6250",
+      "cpu": "hi6250",
+      "cores": 8,
+      "os": "Android 9 (API 28)",
+      "gpu": ""
+    },
+    "scoreVersion": "TB-9.5-NOKIA8-SD835",
+    "scores": {"single": 82.728757, "multi": 441.571608},
+    "tests": [
+      {"phase": "multi", "id": 0, "name": "Video encoding · x264-inspired", "unit": "pixels/s", "throughput": 128267995.308379, "score": 450.107560, "valid": true},
+      {"phase": "multi", "id": 1, "name": "Min-cost route planning · MCF-inspired", "unit": "solves/s", "throughput": 16089.726204, "score": 723.296300, "valid": true},
+      {"phase": "multi", "id": 2, "name": "AES-256 CTR · hardware AES where available", "unit": "bytes/s", "throughput": 6403726664.868620, "score": 484.535291, "valid": true},
+      {"phase": "multi", "id": 3, "name": "Ray tracing · POV-Ray-inspired", "unit": "pixels/s", "throughput": 21416008.647404, "score": 501.399090, "valid": true},
+      {"phase": "multi", "id": 4, "name": "Molecular dynamics · NAMD-inspired", "unit": "pair interactions/s", "throughput": 339874338.737238, "score": 607.588097, "valid": true},
+      {"phase": "multi", "id": 5, "name": "FP32 lattice fluid simulation · LBM-inspired", "unit": "FP32 lattice-cell updates/s", "throughput": 6244286.832858, "score": 234.593288, "valid": true},
+      {"phase": "multi", "id": 6, "name": "Tensor-field evolution · BSSN-inspired", "unit": "field-cell updates/s", "throughput": 23714038.779738, "score": 309.449438, "valid": true},
+      {"phase": "multi", "id": 7, "name": "Finite-element tomography solver · Parest-inspired", "unit": "finite-element DOF iterations/s", "throughput": 17374831.269774, "score": 305.921005, "valid": true},
+      {"phase": "multi", "id": 8, "name": "Discrete-event network simulation · OMNeT++-inspired", "unit": "network events/s", "throughput": 16850331.901055, "score": 594.412208, "valid": true},
+      {"phase": "multi", "id": 9, "name": "High-compression data pipeline · XZ-class", "unit": "input bytes/s (DEFLATE round-trip)", "throughput": 72856260.915354, "score": 394.095557, "valid": true},
+      {"phase": "single", "id": 0, "name": "Video encoding · x264-inspired", "unit": "pixels/s", "throughput": 20016615.049367, "score": 70.240669, "valid": true},
+      {"phase": "single", "id": 1, "name": "Min-cost route planning · MCF-inspired", "unit": "solves/s", "throughput": 2376.183799, "score": 106.818782, "valid": true},
+      {"phase": "single", "id": 2, "name": "AES-256 CTR · hardware AES where available", "unit": "bytes/s", "throughput": 972288298.728049, "score": 73.567786, "valid": true},
+      {"phase": "single", "id": 3, "name": "Ray tracing · POV-Ray-inspired", "unit": "pixels/s", "throughput": 3135425.712318, "score": 73.407684, "valid": true},
+      {"phase": "single", "id": 4, "name": "Molecular dynamics · NAMD-inspired", "unit": "pair interactions/s", "throughput": 49565484.267376, "score": 88.607449, "valid": true},
+      {"phase": "single", "id": 5, "name": "FP32 lattice fluid simulation · LBM-inspired", "unit": "FP32 lattice-cell updates/s", "throughput": 1540237.853673, "score": 57.865609, "valid": true},
+      {"phase": "single", "id": 6, "name": "Tensor-field evolution · BSSN-inspired", "unit": "field-cell updates/s", "throughput": 6768116.581203, "score": 88.318565, "valid": true},
+      {"phase": "single", "id": 7, "name": "Finite-element tomography solver · Parest-inspired", "unit": "finite-element DOF iterations/s", "throughput": 4358597.854195, "score": 76.742422, "valid": true},
+      {"phase": "single", "id": 8, "name": "Discrete-event network simulation · OMNeT++-inspired", "unit": "network events/s", "throughput": 2637925.205275, "score": 93.055434, "valid": true},
+      {"phase": "single", "id": 9, "name": "High-compression data pipeline · XZ-class", "unit": "input bytes/s (DEFLATE round-trip)", "throughput": 18019929.506838, "score": 97.473766, "valid": true}
+    ],
+    "settings": {"cooldownSeconds": 4.000000}
+  },
+  "proof": {"proofVersion":1,"seed":"e0f8c8a11d5850186897aa14d0303e1cf74a6cbcca80ba97b5279fa10995292c","workloads":[{"id":0,"iterations":4,"units":675840,"digest":"61376e97617c0806"},{"id":1,"iterations":400,"units":400,"digest":"36ae31d6e461e0d0"},{"id":2,"iterations":2000,"units":131072000,"digest":"52cd1351994f57de"},{"id":3,"iterations":8,"units":294912,"digest":"a3c2bccf2e5e8000"},{"id":4,"iterations":8,"units":440064,"digest":"825c95ba3b51a85d"},{"id":5,"iterations":4,"units":129024,"digest":"b053934e95a47f17"},{"id":6,"iterations":4,"units":549120,"digest":"b0fc4e7d392c30c0"},{"id":7,"iterations":4,"units":2882880,"digest":"52a07ed3afa229c6"},{"id":8,"iterations":400,"units":102400,"digest":"b62c6c03c3ec13a2"},{"id":9,"iterations":4,"units":3145728,"digest":"d2c7ddf743f00000"}],"ms":1555},
+  "attestation": {
+    "alg": "SHA256withECDSA",
+    "signature": "MEQCIBHzfCFq3lJ5Pd4V3FFIaeu1nSxc66HEdArJXpi9PBuQAiBpjIGjeWMBisrUiBc2UD1lhLD8N7so92IFBGFKTh1Zhg==",
+    "strongBox": false,
+    "chain": [
+      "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"
+    ]
+  }
+}
