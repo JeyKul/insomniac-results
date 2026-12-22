@@ -1,0 +1,38 @@
+{
+  "format": "insomniac-result/1",
+  "payload": {
+    "kind": "gpu",
+    "mode": "standard",
+    "runId": "537f3eea-6f97-45c3-a567-afd9740b3b24",
+    "createdAt": "2026-12-22T00:51:33Z",
+    "app": {
+      "name": "Insomniac",
+      "version": "0.9.7-alpha.6",
+      "engine": "0.9.7-alpha.6",
+      "platform": "linux",
+      "frontend": "gui"
+    },
+    "device": {
+      "manufacturer": "",
+      "model": "",
+      "soc": "",
+      "cpu": "",
+      "cores": 8,
+      "os": "Arch Linux ARM",
+      "gpu": "Turnip Adreno (TM) 650"
+    },
+    "scoreVersion": "GPU-0.2",
+    "api": "vulkan",
+    "scores": {"gpu": 363.522792},
+    "tests": [
+      {"phase": "gpu", "id": 0, "name": "Geometry", "unit": "triangles/s", "throughput": 404481717.702000, "score": 452.136952, "valid": true},
+      {"phase": "gpu", "id": 1, "name": "Texture & fill", "unit": "texels/s", "throughput": 18831503722.467999, "score": 256.664900, "valid": true},
+      {"phase": "gpu", "id": 2, "name": "Shader math", "unit": "pixels/s", "throughput": 67673250.527000, "score": 357.114779, "valid": true},
+      {"phase": "gpu", "id": 3, "name": "Compute", "unit": "interactions/s", "throughput": 10862987800.635000, "score": 514.589664, "valid": true},
+      {"phase": "gpu", "id": 4, "name": "Bandwidth", "unit": "bytes/s", "throughput": 28609490868.141998, "score": 222.468825, "valid": true},
+      {"phase": "gpu", "id": 5, "name": "Sakura scene", "unit": "frames/s", "throughput": 46.580000, "score": 486.424394, "valid": true}
+    ],
+    "settings": {}
+  },
+  "proof": {"proofVersion":1,"seed":"aaf0f12d217644edfde8ce62db997fb87a98851b59b2b633c751acceff00cf3b","workloads":[{"id":0,"iterations":4,"units":675840,"digest":"cfe503b61019d9e7"},{"id":1,"iterations":400,"units":400,"digest":"36ae31d6e461e0d0"},{"id":2,"iterations":2000,"units":131072000,"digest":"9a92fb7230662f4c"},{"id":3,"iterations":8,"units":294912,"digest":"a3c2bccf2e5e8000"},{"id":4,"iterations":8,"units":440064,"digest":"825c9260c4581f75"},{"id":5,"iterations":4,"units":129024,"digest":"a358b3181d459b9d"},{"id":6,"iterations":4,"units":549120,"digest":"bd29d5b25a382610"},{"id":7,"iterations":4,"units":2882880,"digest":"393b121009547ea0"},{"id":8,"iterations":400,"units":102400,"digest":"cee17b151843ab2a"},{"id":9,"iterations":4,"units":3145728,"digest":"d2c7ddf743f00000"}],"ms":389}
+}
