@@ -92,6 +92,9 @@ def load_results() -> list[dict]:
         p = json.loads(path.read_text(encoding="utf-8"))["payload"]
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         d, app, s = p.get("device", {}), p.get("app", {}), p.get("scores", {})
+        system = p.get("system", {}) if isinstance(p.get("system"), dict) else {}
+        if not d.get("cpu") and system.get("cpuName"):
+            d = {**d, "cpu": system["cpuName"]}
         platform = app.get("platform", "")
         board_name, photo, thumb = "", "", ""
         if platform == "android":
@@ -126,7 +129,7 @@ def load_results() -> list[dict]:
             "status": meta.get("status", "checked"), "tags": meta.get("tags", []),
             "submitter": meta.get("submitter") or "", "publishedAt": meta.get("publishedAt", ""),
             "createdAt": p.get("createdAt", ""),
-            "device": name, "deviceKey": device_key, "sub": sub, "chip": chip, "manufacturer": d.get("manufacturer", ""),
+            "device": name, "deviceKey": device_key, "system": system, "sub": sub, "chip": chip, "manufacturer": d.get("manufacturer", ""),
             "model": d.get("model", ""), "cpu": d.get("cpu", ""), "gpu": d.get("gpu", ""), "os": d.get("os", ""),
             "cores": d.get("cores", 0), "board_name": board_name, "photo": photo, "thumb": thumb,
             "platform": platform, "frontend": app.get("frontend", ""), "version": app.get("version", ""),
@@ -333,6 +336,7 @@ def result_page(r: dict) -> str:
              ("CPU", e(r["cpu"])), ("GPU", e(r["gpu"])), ("Board", e(r["board_name"])), ("OS", e(r["os"])),
              ("Cores", e(r["cores"] or "")), ("App", e(f"Insomniac {r['version']} ({r['frontend']})")),
              ("Score version", e(r["scoreVersion"].replace("-NOKIA8-SD835", ""))), ("Measured", e(r["createdAt"].replace("T", " ").replace("Z", " UTC"))),
+             ("Uploaded", e(r["publishedAt"][:16].replace("T", " ") + (" UTC" if r["publishedAt"] else ""))),
              ("Submitted by", e(r["submitter"] or "anonymous"))]
     dl = lambda rows: "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows if v)
     tags = "".join(f'<span class="tag">{e(t)}</span>' for t in r["tags"])
@@ -347,12 +351,57 @@ def result_page(r: dict) -> str:
 </div>
 <aside class="result-side">
 <div class="photo-card">{picture(r, 1, True)}</div>
-<section class="card"><h2>Device</h2><dl>{dl(facts)}</dl></section>
+<section class="card"><h2>Device</h2><dl>{dl(facts)}</dl></section>{system_card(r["system"])}
 <section class="card"><h2>Verification</h2><dl>{dl(verification)}</dl>
 <p><a class="button" href="../files/{e(r['id'])}.insomniac.json" download>Download result file</a></p></section>
 </aside>
 </div>"""
     return page(title, body, depth=1)
+
+
+def size_text(n) -> str:
+    n = float(n or 0)
+    for unit in ("B", "KB", "MB", "GB", "TB"):
+        if n < 1024 or unit == "TB":
+            return f"{n:.0f} {unit}" if n >= 10 or unit == "B" else f"{n:.1f} {unit}"
+        n /= 1024
+    return ""
+
+
+def ghz(khz) -> str:
+    return f"{khz / 1e6:.2f} GHz" if khz else ""
+
+
+def system_card(s: dict) -> str:
+    """CPU, topology, clocks, caches, RAM, board: the payload's "system" object (newer result files)."""
+    if not s:
+        return ""
+    rows = [("CPU", e(s.get("cpuName", ""))), ("Architecture", e(s.get("architecture", ""))),
+            ("Identifier", e(s.get("identifier", "")))]
+    p, c, t = s.get("packages", 0), s.get("cores", 0), s.get("threads", 0)
+    if c:
+        rows.append(("Topology", e(f"{p or 1} processor{'s' if (p or 1) > 1 else ''}, {c} cores, {t} threads")))
+    for cl in s.get("clusters", []):
+        clocks = ghz(cl.get("maxKHz"))
+        if cl.get("minKHz") and cl.get("maxKHz"):
+            clocks = f"{cl['minKHz'] / 1e6:.2f}–{cl['maxKHz'] / 1e6:.2f} GHz"
+        if cl.get("baseKHz"):
+            clocks += f" (base {ghz(cl['baseKHz'])})"
+        caches = " · ".join(f"{k} {size_text(v)}" for k, v in (cl.get("caches") or {}).items() if v)
+        n = len(cl.get("cpus", []))
+        cores = cl.get("cores") or n
+        count = f"{cores}× " if cores > 1 else ""
+        threads = f", {n} threads" if n != cores else ""
+        rows.append(("Cluster", e(f"{count}{cl.get('name', '')}{threads} · {clocks}") +
+                     (f'<br><small>{e(caches)}</small>' if caches else "")))
+    shared = " · ".join(f"{k} {size_text(v)}" for k, v in (s.get("sharedCaches") or {}).items() if v)
+    rows += [("Shared cache", e(shared)), ("Memory", e(size_text(s.get("ramBytes")) if s.get("ramBytes") else "")),
+             ("Board", e(s.get("board", ""))), ("Firmware", e(s.get("firmware", ""))), ("Kernel", e(s.get("kernel", "")))]
+    body = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows if v)
+    features = s.get("features", "")
+    if features:
+        body += f'<dt>Instruction sets</dt><dd><small class="mono">{e(features)}</small></dd>'
+    return f'<section class="card"><h2>System</h2><dl>{body}</dl></section>'
 
 
 def index_page(results: list[dict]) -> str:

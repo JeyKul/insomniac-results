@@ -149,3 +149,5 @@ details summary { cursor: pointer; color: var(--muted); margin-top: 6px; }
 .seg button { font: inherit; font-size: 14px; border: 0; background: none; color: var(--text); padding: 0 14px; min-height: 40px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button.active { background: var(--accent); color: #fff; font-weight: 700; }
+
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.5; word-break: break-word; }
