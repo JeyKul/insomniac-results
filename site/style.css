@@ -143,3 +143,9 @@ dd { margin: 0; overflow-wrap: anywhere; }
 details summary { cursor: pointer; color: var(--muted); margin-top: 6px; }
 .barcell { width: 55%; padding-right: 10px; }
 .hbar { display: block; height: 10px; border-radius: 5px; background: var(--accent); opacity: .85; }
+
+/* ---- Both / Phone / Computer */
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 14px; border: 0; background: none; color: var(--text); padding: 0 14px; min-height: 40px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.active { background: var(--accent); color: #fff; font-weight: 700; }

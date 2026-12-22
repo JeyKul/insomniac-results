@@ -360,6 +360,7 @@ hardware-backed signature. <b>Checked</b>: desktops and older phones; engine pro
 <div id="podium" class="podium"></div>
 <div class="filters">
   <input id="q" type="search" placeholder="Search device, chip, CPU, GPU, submitter…">
+  <div class="seg" id="kind" role="group" aria-label="Device type"><button type="button" data-kind="" class="active">Both</button><button type="button" data-kind="phone">Phone</button><button type="button" data-kind="computer">Computer</button></div>
   <select id="platform"><option value="">All platforms</option><option value="android">Android</option><option value="windows">Windows</option><option value="linux">Linux</option></select>
   <select id="status"><option value="">Verified + checked</option><option value="verified">Verified only</option><option value="checked">Checked only</option></select>
   <select id="api" class="gpu-only"><option value="">All APIs</option><option value="vulkan">Vulkan</option><option value="opengl">OpenGL / ES 3.1</option><option value="opengl3">OpenGL 3.3 / ES 3.0 (5 tests)</option></select>

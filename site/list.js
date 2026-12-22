@@ -45,6 +45,10 @@
   const lowerIsBetter = new Set(["latency"]);
   const textCols = new Set(["device", "platform", "status", "submitter", "apiName", "memMode", "createdAt"]);
 
+  // Phone = Android, computer = Windows and Linux.
+  const kindOf = (r) => (r.platform === "android" ? "phone" : "computer");
+  let kind = "";
+
   let board = boards[location.hash.slice(1)] ? location.hash.slice(1) : "cpu";
   let sort = { key: boards[board].main, asc: false };
 
@@ -53,6 +57,7 @@
     const plat = $("platform").value, status = $("status").value, api = $("api").value, mem = $("memmode").value, tag = $("tag").value;
     const b = boards[board];
     let rows = all.filter((r) => r.board === board && r[b.main] > 0)
+      .filter((r) => !kind || kindOf(r) === kind)
       .filter((r) => !plat || r.platform === plat)
       .filter((r) => !status || r.status === status)
       .filter((r) => board !== "gpu" || !api || r.api === api)
@@ -154,6 +159,16 @@
   window.addEventListener("hashchange", () => {
     board = boards[location.hash.slice(1)] ? location.hash.slice(1) : "cpu";
     sort = { key: boards[board].main, asc: false };
+    render();
+  });
+  $("kind").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-kind]");
+    if (!b) return;
+    kind = b.dataset.kind;
+    $("kind").querySelectorAll("button").forEach((x) => x.classList.toggle("active", x === b));
+    // Only the platforms of that device type stay selectable.
+    for (const o of $("platform").options) o.hidden = !!o.value && !!kind && kindOf({ platform: o.value }) !== kind;
+    if ($("platform").selectedOptions[0].hidden) $("platform").value = "";
     render();
   });
   ["q", "platform", "status", "api", "memmode", "tag", "best"].forEach((id) => $(id).addEventListener("input", render));
