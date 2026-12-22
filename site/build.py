@@ -377,7 +377,7 @@ def system_card(s: dict) -> str:
     if not s:
         return ""
     rows = [("CPU", e(s.get("cpuName", ""))), ("Architecture", e(s.get("architecture", ""))),
-            ("Identifier", e(s.get("identifier", "")))]
+            ("Identifier", e(s.get("identifier", ""))), ("SoC", e(s.get("soc", "")))]
     p, c, t = s.get("packages", 0), s.get("cores", 0), s.get("threads", 0)
     if c:
         rows.append(("Topology", e(f"{p or 1} processor{'s' if (p or 1) > 1 else ''}, {c} cores, {t} threads")))
