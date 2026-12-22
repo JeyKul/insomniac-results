@@ -1,0 +1,24 @@
+{
+  "id": "4d041ae7f3589210",
+  "runId": "2693f953-62e8-4ae1-9fa3-7102415de6ff",
+  "kind": "gpu",
+  "mode": "standard",
+  "status": "verified",
+  "tags": [
+    "TEE"
+  ],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2026-12-22T01:05:17Z",
+  "attestation": {
+    "security_level": "tee",
+    "strongbox": false,
+    "device_locked": true,
+    "boot_state": "verified",
+    "signer": "release",
+    "os_version": 90000,
+    "os_patch_level": 202004,
+    "debug_build": false
+  },
+  "notes": []
+}
