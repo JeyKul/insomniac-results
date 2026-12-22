@@ -1,0 +1,38 @@
+{
+  "format": "insomniac-result/1",
+  "payload": {
+    "kind": "gpu",
+    "mode": "standard",
+    "runId": "fe0e857f-4c3d-4c28-afb1-3bc7419ee262",
+    "createdAt": "2026-12-22T00:14:10Z",
+    "app": {
+      "name": "Insomniac",
+      "version": "dev",
+      "engine": "dev",
+      "platform": "linux",
+      "frontend": "gui"
+    },
+    "device": {
+      "manufacturer": "Micro-Star International Co., Ltd.",
+      "model": "MS-7D41",
+      "soc": "",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+      "cores": 24,
+      "os": "Arch Linux",
+      "gpu": "AMD Radeon RX 6700 XT (RADV NAVI22)"
+    },
+    "scoreVersion": "GPU-0.2",
+    "api": "vulkan",
+    "scores": {"gpu": 5640.616081},
+    "tests": [
+      {"phase": "gpu", "id": 0, "name": "Geometry", "unit": "triangles/s", "throughput": 3633090751.698000, "score": 4061.134308, "valid": true},
+      {"phase": "gpu", "id": 1, "name": "Texture & fill", "unit": "texels/s", "throughput": 304096853595.534973, "score": 4144.702925, "valid": true},
+      {"phase": "gpu", "id": 2, "name": "Shader math", "unit": "pixels/s", "throughput": 1038709546.697000, "score": 5481.316869, "valid": true},
+      {"phase": "gpu", "id": 3, "name": "Compute", "unit": "interactions/s", "throughput": 160428016556.993011, "score": 7599.621817, "valid": true},
+      {"phase": "gpu", "id": 4, "name": "Bandwidth", "unit": "bytes/s", "throughput": 674977039171.008057, "score": 5248.655048, "valid": true},
+      {"phase": "gpu", "id": 5, "name": "Sakura scene", "unit": "frames/s", "throughput": 838.065000, "score": 8751.723058, "valid": true}
+    ],
+    "settings": {}
+  },
+  "proof": {"proofVersion":1,"seed":"eafb1716d6b82e897cb8538d5775d5c398028ea9bd6f414a92cd32745dce499f","workloads":[{"id":0,"iterations":4,"units":675840,"digest":"e0b3d94d9c0ef70b"},{"id":1,"iterations":400,"units":400,"digest":"36ae31d6e461e0d0"},{"id":2,"iterations":2000,"units":131072000,"digest":"f9c293a41f5b6814"},{"id":3,"iterations":8,"units":294912,"digest":"a3c2bccf2e5e8000"},{"id":4,"iterations":8,"units":440064,"digest":"825c95730712f921"},{"id":5,"iterations":4,"units":129024,"digest":"38cee48a0feb9b5e"},{"id":6,"iterations":4,"units":549120,"digest":"d073170b93a39044"},{"id":7,"iterations":4,"units":2882880,"digest":"bd8519dbf72f7a2f"},{"id":8,"iterations":400,"units":102400,"digest":"6653c715bbfaf494"},{"id":9,"iterations":4,"units":3145728,"digest":"d2c7ddf743f00000"}],"ms":183}
+}
