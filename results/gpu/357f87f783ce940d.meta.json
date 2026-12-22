@@ -1,0 +1,24 @@
+{
+  "id": "357f87f783ce940d",
+  "runId": "f40bfad2-e453-4506-ba2f-d2603cb4646b",
+  "kind": "gpu",
+  "mode": "standard",
+  "status": "verified",
+  "tags": [
+    "StrongBox"
+  ],
+  "submitter": "@JeyKul",
+  "telegramId": 706488778,
+  "publishedAt": "2026-12-22T13:26:57Z",
+  "attestation": {
+    "security_level": "strongbox",
+    "strongbox": true,
+    "device_locked": true,
+    "boot_state": "verified",
+    "signer": "release",
+    "os_version": 150000,
+    "os_patch_level": 202508,
+    "debug_build": false
+  },
+  "notes": []
+}
