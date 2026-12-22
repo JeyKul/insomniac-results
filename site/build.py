@@ -110,6 +110,15 @@ def load_results() -> list[dict]:
             name = (gpu if p["kind"] == "gpu" and gpu else cpu) or board_name or "Desktop"
             chip = cpu
             sub = " · ".join(x for x in ((cpu if p["kind"] == "gpu" else ""), d.get("os", "")) if x)
+        # "Best per device": one entry per physical device. The anonymous device ID
+        # from the result file; older files: same submitter and model; anonymous
+        # results without an ID are never merged.
+        if d.get("id"):
+            device_key = "d:" + d["id"]
+        elif meta.get("submitter"):
+            device_key = "s:" + "|".join((meta["submitter"], name, chip)).lower()
+        else:
+            device_key = "r:" + meta["id"]
         mode = p.get("mode", "standard")
         board = "optimized" if p["kind"] == "cpu" and mode == "optimized" else p["kind"]
         out.append({
@@ -117,7 +126,7 @@ def load_results() -> list[dict]:
             "status": meta.get("status", "checked"), "tags": meta.get("tags", []),
             "submitter": meta.get("submitter") or "", "publishedAt": meta.get("publishedAt", ""),
             "createdAt": p.get("createdAt", ""),
-            "device": name, "sub": sub, "chip": chip, "manufacturer": d.get("manufacturer", ""),
+            "device": name, "deviceKey": device_key, "sub": sub, "chip": chip, "manufacturer": d.get("manufacturer", ""),
             "model": d.get("model", ""), "cpu": d.get("cpu", ""), "gpu": d.get("gpu", ""), "os": d.get("os", ""),
             "cores": d.get("cores", 0), "board_name": board_name, "photo": photo, "thumb": thumb,
             "platform": platform, "frontend": app.get("frontend", ""), "version": app.get("version", ""),
@@ -347,7 +356,7 @@ def result_page(r: dict) -> str:
 
 
 def index_page(results: list[dict]) -> str:
-    keys = ("id", "kind", "board", "status", "tags", "submitter", "createdAt", "device", "sub", "chip", "manufacturer", "model",
+    keys = ("id", "kind", "board", "status", "tags", "submitter", "createdAt", "device", "deviceKey", "sub", "chip", "manufacturer", "model",
             "cpu", "gpu", "os", "platform", "api", "apiName", "version", "single", "multi", "gpuScore", "triad", "copy",
             "scale", "add", "cachePeak", "latency", "latencyL1", "memMode", "photo", "thumb")
     data = json.dumps([{k: r[k] for k in keys} for r in results], ensure_ascii=False).replace("</", "<\\/")

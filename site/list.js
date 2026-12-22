@@ -67,7 +67,7 @@
     if ($("best").checked) {
       const best = new Map();
       for (const r of rows) {
-        const key = [r.device, r.chip, board === "gpu" ? r.api : "", board === "memory" ? r.memMode : ""].join("|").toLowerCase();
+        const key = [r.deviceKey, board === "gpu" ? r.api : "", board === "memory" ? r.memMode : ""].join("|");
         if (!best.has(key) || r[b.main] > best.get(key)[b.main]) best.set(key, r);
       }
       rows = [...best.values()];
