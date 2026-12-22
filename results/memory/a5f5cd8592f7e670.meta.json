@@ -1,0 +1,15 @@
+{
+  "id": "a5f5cd8592f7e670",
+  "runId": "cfdc5a95-c2f5-478c-bda3-18bec176c562",
+  "kind": "memory",
+  "mode": "multi",
+  "status": "checked",
+  "tags": [],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2026-12-22T00:48:55Z",
+  "attestation": null,
+  "notes": [
+    "not verified: software keystore (no secure hardware on this phone or ROM); engine proof and values checked"
+  ]
+}
