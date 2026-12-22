@@ -17,7 +17,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from attestation import AttestationError, load_roots, verify_attestation
+from attestation import AttestationError, TamperError, load_roots, verify_attestation
 
 HERE = Path(__file__).resolve().parent
 FORMAT = "insomniac-result/1"
@@ -262,12 +262,17 @@ def verify_text(text: str, cli: Path, allow_debug: bool = False, now: datetime |
         report.tags.append("Score Builder")
 
     att = doc.get("attestation")
+    a = None
     if app.get("platform") == "android" and att:
         try:
             a = verify_attestation(att, payload, load_roots(HERE / "google_roots.pem"), RELEASE_SIGNERS,
                                    DEBUG_SIGNERS if allow_debug else set())
-        except AttestationError as e:
+        except TamperError as e:
             raise VerifyError(f"attestation failed: {e}") from e
+        except AttestationError as e:
+            # Weak attestation is worth as much as none (it could just be deleted): proof only.
+            report.notes.append(f"not verified: {e}; engine proof and values checked")
+    if a is not None:
         report.status = "verified"
         report.attestation = asdict(a)
         report.tags.append("StrongBox" if a.strongbox else "TEE")
@@ -275,7 +280,7 @@ def verify_text(text: str, cli: Path, allow_debug: bool = False, now: datetime |
             report.tags.append("unlocked bootloader")
         if a.debug_build:
             report.tags.append("debug build")
-    elif app.get("platform") == "android":
+    elif app.get("platform") == "android" and not att:
         report.notes.append("this phone cannot attest keys in hardware: proof only")
     return report
 

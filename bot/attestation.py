@@ -28,7 +28,11 @@ BOOT_STATES = {0: "verified", 1: "self-signed", 2: "unverified", 3: "failed"}
 
 
 class AttestationError(Exception):
-    pass
+    """The attestation proves nothing (software keystore, unknown root, malformed): proof only."""
+
+
+class TamperError(AttestationError):
+    """A valid hardware chain that contradicts the file: other app, unofficial signer, forged signature."""
 
 
 # ---------------------------------------------------------------- DER
@@ -179,7 +183,10 @@ def verify_attestation(att: dict, payload: bytes, root_keys: list[bytes], releas
         except (ValueError, TypeError, InvalidSignature) as e:
             raise AttestationError(f"broken certificate chain at {cert.subject.rfc4514_string()}") from e
     if _spki(chain[-1]) not in root_keys:
-        raise AttestationError("chain does not end at a Google hardware attestation root")
+        name = chain[-1].subject.rfc4514_string()
+        if "Software Attestation" in name:
+            raise AttestationError("software keystore (no secure hardware on this phone or ROM)")
+        raise AttestationError(f"chain ends at an unknown root ({name or 'no name'})")
 
     leaf = chain[0]
     try:
@@ -195,16 +202,16 @@ def verify_attestation(att: dict, payload: bytes, root_keys: list[bytes], releas
     if kd.security_level not in ("tee", "strongbox"):
         raise AttestationError(f"key is not hardware-backed ({kd.security_level})")
     if kd.challenge != hashlib.sha256(payload).digest():
-        raise AttestationError("attestation challenge does not match the payload")
+        raise TamperError("attestation challenge does not match the payload")
     if PACKAGE not in kd.packages:
-        raise AttestationError(f"key belongs to another app ({', '.join(kd.packages) or 'none'})")
+        raise TamperError(f"key belongs to another app ({', '.join(kd.packages) or 'none'})")
     signers = set(kd.signer_digests)
     if signers & release_signers:
         signer, debug = "release", False
     elif signers & debug_signers:
         signer, debug = "debug", True
     else:
-        raise AttestationError("app is not signed with the official release key")
+        raise TamperError("app is not signed with the official release key")
 
     public_key = leaf.public_key()
     if not isinstance(public_key, ec.EllipticCurvePublicKey):
@@ -212,7 +219,7 @@ def verify_attestation(att: dict, payload: bytes, root_keys: list[bytes], releas
     try:
         public_key.verify(signature, payload, ec.ECDSA(hashes.SHA256()))
     except InvalidSignature as e:
-        raise AttestationError("payload signature is invalid") from e
+        raise TamperError("payload signature is invalid") from e
 
     return AttestationResult(
         security_level=kd.security_level,
