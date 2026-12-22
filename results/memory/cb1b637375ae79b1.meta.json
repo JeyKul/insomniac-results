@@ -1,0 +1,24 @@
+{
+  "id": "cb1b637375ae79b1",
+  "runId": "409cc197-2b1f-4881-97bb-cc58afd90470",
+  "kind": "memory",
+  "mode": "multi",
+  "status": "verified",
+  "tags": [
+    "TEE"
+  ],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2026-12-22T01:03:47Z",
+  "attestation": {
+    "security_level": "tee",
+    "strongbox": false,
+    "device_locked": true,
+    "boot_state": "verified",
+    "signer": "release",
+    "os_version": 90000,
+    "os_patch_level": 202004,
+    "debug_build": false
+  },
+  "notes": []
+}
