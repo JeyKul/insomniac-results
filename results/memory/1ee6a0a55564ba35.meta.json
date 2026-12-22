@@ -1,0 +1,24 @@
+{
+  "id": "1ee6a0a55564ba35",
+  "runId": "1cc8f020-5f6d-4ff7-8e63-1a85392cef60",
+  "kind": "memory",
+  "mode": "multi",
+  "status": "verified",
+  "tags": [
+    "StrongBox"
+  ],
+  "submitter": "@JeyKul",
+  "telegramId": 706488778,
+  "publishedAt": "2026-12-22T19:55:38Z",
+  "attestation": {
+    "security_level": "strongbox",
+    "strongbox": true,
+    "device_locked": true,
+    "boot_state": "verified",
+    "signer": "release",
+    "os_version": 150000,
+    "os_patch_level": 202508,
+    "debug_build": false
+  },
+  "notes": []
+}
