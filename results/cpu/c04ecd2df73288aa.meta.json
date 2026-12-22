@@ -1,0 +1,24 @@
+{
+  "id": "c04ecd2df73288aa",
+  "runId": "4457bf30-1846-41f1-bdae-76ee5653cbb1",
+  "kind": "cpu",
+  "mode": "standard",
+  "status": "verified",
+  "tags": [
+    "StrongBox"
+  ],
+  "submitter": "@JeyKul",
+  "telegramId": 706488778,
+  "publishedAt": "2026-12-22T00:05:51Z",
+  "attestation": {
+    "security_level": "strongbox",
+    "strongbox": true,
+    "device_locked": true,
+    "boot_state": "verified",
+    "signer": "release",
+    "os_version": 150000,
+    "os_patch_level": 202508,
+    "debug_build": false
+  },
+  "notes": []
+}
