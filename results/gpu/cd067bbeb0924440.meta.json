@@ -1,0 +1,24 @@
+{
+  "id": "cd067bbeb0924440",
+  "runId": "c470f1b2-7a77-4862-ae46-9d56f220d085",
+  "kind": "gpu",
+  "mode": "standard",
+  "status": "verified",
+  "tags": [
+    "TEE"
+  ],
+  "submitter": "@George343456",
+  "telegramId": 5335331035,
+  "publishedAt": "2026-12-23T22:05:52Z",
+  "attestation": {
+    "security_level": "tee",
+    "strongbox": false,
+    "device_locked": true,
+    "boot_state": "verified",
+    "signer": "release",
+    "os_version": 160000,
+    "os_patch_level": 202608,
+    "debug_build": false
+  },
+  "notes": []
+}
