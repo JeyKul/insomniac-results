@@ -1,0 +1,38 @@
+{
+  "format": "insomniac-result/1",
+  "payload": {
+    "kind": "gpu",
+    "mode": "standard",
+    "runId": "3567b438-8ffb-4a23-a71f-04d60ffbdfce",
+    "createdAt": "2026-12-23T22:05:58Z",
+    "app": {
+      "name": "Insomniac",
+      "version": "0.9.7-alpha.6",
+      "engine": "0.9.7-alpha.6",
+      "platform": "windows",
+      "frontend": "gui"
+    },
+    "device": {
+      "manufacturer": "ASUS",
+      "model": "System Product Name",
+      "soc": "",
+      "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+      "cores": 16,
+      "os": "Windows 10 IoT Enterprise LTSC 2024 (build 26100)",
+      "gpu": "NVIDIA GeForce RTX 3060 Ti"
+    },
+    "scoreVersion": "GPU-0.2",
+    "api": "vulkan",
+    "scores": {"gpu": 6704.422593},
+    "tests": [
+      {"phase": "gpu", "id": 0, "name": "Geometry", "unit": "triangles/s", "throughput": 5161572822.914000, "score": 5769.699109, "valid": true},
+      {"phase": "gpu", "id": 1, "name": "Texture & fill", "unit": "texels/s", "throughput": 217447872136.972992, "score": 2963.716398, "valid": true},
+      {"phase": "gpu", "id": 2, "name": "Shader math", "unit": "pixels/s", "throughput": 1251791761.692000, "score": 6605.761275, "valid": true},
+      {"phase": "gpu", "id": 3, "name": "Compute", "unit": "interactions/s", "throughput": 328369383357.591003, "score": 15555.157904, "valid": true},
+      {"phase": "gpu", "id": 4, "name": "Bandwidth", "unit": "bytes/s", "throughput": 664768874373.046021, "score": 5169.275850, "valid": true},
+      {"phase": "gpu", "id": 5, "name": "Sakura scene", "unit": "frames/s", "throughput": 957.493000, "score": 9998.882623, "valid": true}
+    ],
+    "settings": {}
+  },
+  "proof": {"proofVersion":1,"seed":"78aad45dada63c204adb5f06a69a6dcb4016ddc369282de09d0f3b25aff716a8","workloads":[{"id":0,"iterations":4,"units":675840,"digest":"c9bc9d0eebf06add"},{"id":1,"iterations":400,"units":400,"digest":"36ae31d6e461e0d0"},{"id":2,"iterations":2000,"units":131072000,"digest":"a2e4c69c2c61caec"},{"id":3,"iterations":8,"units":294912,"digest":"a3c2bccf2e5e8000"},{"id":4,"iterations":8,"units":440064,"digest":"825c95a362b3363d"},{"id":5,"iterations":4,"units":129024,"digest":"fcd2c10af2e84d68"},{"id":6,"iterations":4,"units":549120,"digest":"2b1db73a9e91e358"},{"id":7,"iterations":4,"units":2882880,"digest":"9cbe5a48577e8d52"},{"id":8,"iterations":400,"units":102400,"digest":"57e95e7fc526258e"},{"id":9,"iterations":4,"units":3145728,"digest":"d2c7ddf743f00000"}],"ms":183}
+}
