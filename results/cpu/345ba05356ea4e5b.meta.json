@@ -1,0 +1,17 @@
+{
+  "id": "345ba05356ea4e5b",
+  "runId": "037bac0c-c055-4afd-b48e-dff51f54cde9",
+  "kind": "cpu",
+  "mode": "optimized",
+  "status": "checked",
+  "tags": [
+    "Score Builder"
+  ],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2026-12-25T15:18:47Z",
+  "attestation": null,
+  "notes": [
+    "not verified: software keystore (no secure hardware on this phone or ROM); engine proof and values checked"
+  ]
+}
