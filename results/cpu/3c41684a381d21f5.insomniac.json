@@ -1,0 +1,63 @@
+{
+  "format": "insomniac-result/1",
+  "payload": {
+    "kind": "cpu",
+    "mode": "standard",
+    "runId": "9b66ad88-5cb6-45d7-b75f-8d79ea4912a6",
+    "createdAt": "2026-12-26T21:06:31Z",
+    "app": {
+      "name": "Insomniac",
+      "version": "0.9.7-alpha.6",
+      "versionCode": 90706,
+      "engine": "0.9.7-alpha.6",
+      "platform": "android",
+      "frontend": "app"
+    },
+    "device": {
+      "manufacturer": "samsung",
+      "model": "SM-G955F",
+      "color": "",
+      "soc": "samsungexynos7420",
+      "cpu": "samsungexynos7420",
+      "cores": 8,
+      "os": "Android 7.0 (API 24)",
+      "gpu": ""
+    },
+    "scoreVersion": "TB-9.5-NOKIA8-SD835",
+    "scores": {"single": 143.900542, "multi": 655.230459},
+    "tests": [
+      {"phase": "multi", "id": 0, "name": "Video encoding · x264-inspired", "unit": "pixels/s", "throughput": 186355438.664462, "score": 653.943266, "valid": true},
+      {"phase": "multi", "id": 1, "name": "Min-cost route planning · MCF-inspired", "unit": "solves/s", "throughput": 14102.228276, "score": 633.950473, "valid": true},
+      {"phase": "multi", "id": 2, "name": "AES-256 CTR · hardware AES where available", "unit": "bytes/s", "throughput": 7416324729.827615, "score": 561.153098, "valid": true},
+      {"phase": "multi", "id": 3, "name": "Ray tracing · POV-Ray-inspired", "unit": "pixels/s", "throughput": 26577993.935566, "score": 622.253297, "valid": true},
+      {"phase": "multi", "id": 4, "name": "Molecular dynamics · NAMD-inspired", "unit": "pair interactions/s", "throughput": 353339460.746678, "score": 631.659488, "valid": true},
+      {"phase": "multi", "id": 5, "name": "FP32 lattice fluid simulation · LBM-inspired", "unit": "FP32 lattice-cell updates/s", "throughput": 13027816.661484, "score": 489.445540, "valid": true},
+      {"phase": "multi", "id": 6, "name": "Tensor-field evolution · BSSN-inspired", "unit": "field-cell updates/s", "throughput": 64433459.276122, "score": 840.805649, "valid": true},
+      {"phase": "multi", "id": 7, "name": "Finite-element tomography solver · Parest-inspired", "unit": "finite-element DOF iterations/s", "throughput": 49760286.415343, "score": 876.136095, "valid": true},
+      {"phase": "multi", "id": 8, "name": "Discrete-event network simulation · OMNeT++-inspired", "unit": "network events/s", "throughput": 20579472.967362, "score": 725.961367, "valid": true},
+      {"phase": "multi", "id": 9, "name": "High-compression data pipeline · XZ-class", "unit": "input bytes/s (DEFLATE round-trip)", "throughput": 104908139.046379, "score": 567.471223, "valid": true},
+      {"phase": "single", "id": 0, "name": "Video encoding · x264-inspired", "unit": "pixels/s", "throughput": 35487252.467735, "score": 124.528964, "valid": true},
+      {"phase": "single", "id": 1, "name": "Min-cost route planning · MCF-inspired", "unit": "solves/s", "throughput": 2153.429202, "score": 96.805089, "valid": true},
+      {"phase": "single", "id": 2, "name": "AES-256 CTR · hardware AES where available", "unit": "bytes/s", "throughput": 1318093740.649492, "score": 99.733010, "valid": true},
+      {"phase": "single", "id": 3, "name": "Ray tracing · POV-Ray-inspired", "unit": "pixels/s", "throughput": 4764486.869355, "score": 111.547834, "valid": true},
+      {"phase": "single", "id": 4, "name": "Molecular dynamics · NAMD-inspired", "unit": "pair interactions/s", "throughput": 59407973.977204, "score": 106.202716, "valid": true},
+      {"phase": "single", "id": 5, "name": "FP32 lattice fluid simulation · LBM-inspired", "unit": "FP32 lattice-cell updates/s", "throughput": 2851653.684896, "score": 107.134542, "valid": true},
+      {"phase": "single", "id": 6, "name": "Tensor-field evolution · BSSN-inspired", "unit": "field-cell updates/s", "throughput": 26926135.273429, "score": 351.364755, "valid": true},
+      {"phase": "single", "id": 7, "name": "Finite-element tomography solver · Parest-inspired", "unit": "finite-element DOF iterations/s", "throughput": 24423693.991621, "score": 430.031284, "valid": true},
+      {"phase": "single", "id": 8, "name": "Discrete-event network simulation · OMNeT++-inspired", "unit": "network events/s", "throughput": 3654524.906710, "score": 128.916999, "valid": true},
+      {"phase": "single", "id": 9, "name": "High-compression data pipeline · XZ-class", "unit": "input bytes/s (DEFLATE round-trip)", "throughput": 23266598.962652, "score": 125.854157, "valid": true}
+    ],
+    "settings": {"cooldownSeconds": 4.000000}
+  },
+  "proof": {"proofVersion":1,"seed":"3c41684a381d21f529b0edb6f7e9a0b7b6cd51eaf64aa56f2ed1181da208ce10","workloads":[{"id":0,"iterations":4,"units":675840,"digest":"0bb3cb0c5a0b88e4"},{"id":1,"iterations":400,"units":400,"digest":"36ae31d6e461e0d0"},{"id":2,"iterations":2000,"units":131072000,"digest":"7a8632c10e70bc7e"},{"id":3,"iterations":8,"units":294912,"digest":"a3c2bccf2e5e8000"},{"id":4,"iterations":8,"units":440064,"digest":"825c95b17e89960c"},{"id":5,"iterations":4,"units":129024,"digest":"1f2e2a6add328e0e"},{"id":6,"iterations":4,"units":549120,"digest":"b0fc4e7d392c30c0"},{"id":7,"iterations":4,"units":2882880,"digest":"e9316e891b41c620"},{"id":8,"iterations":400,"units":102400,"digest":"a43bd8474b12b6ca"},{"id":9,"iterations":4,"units":3145728,"digest":"d2c7ddf743f00000"}],"ms":802},
+  "attestation": {
+    "alg": "SHA256withECDSA",
+    "signature": "MEUCIHxl5LNke/uLK6PI59bLFN3IuaWo7LBtimLnJz1dpYtnAiEAoTCjWJDPJFlmhzdlmS6KAgW0iud3ggrXAtgJbdf40X8=",
+    "strongBox": false,
+    "chain": [
+      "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"
+    ]
+  }
+}
