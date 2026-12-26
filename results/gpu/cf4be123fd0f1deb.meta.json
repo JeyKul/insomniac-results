@@ -1,0 +1,15 @@
+{
+  "id": "cf4be123fd0f1deb",
+  "runId": "8d92d430-0ca9-47d6-a3f5-3abaa482b57e",
+  "kind": "gpu",
+  "mode": "standard",
+  "status": "checked",
+  "tags": [],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2026-12-26T22:45:53Z",
+  "attestation": null,
+  "notes": [
+    "not verified: broken certificate chain at CN=A Keymaster Key; engine proof and values checked"
+  ]
+}
