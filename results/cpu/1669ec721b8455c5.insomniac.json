@@ -1,0 +1,63 @@
+{
+  "format": "insomniac-result/1",
+  "payload": {
+    "kind": "cpu",
+    "mode": "standard",
+    "runId": "06ef2380-f5b1-47ed-ab74-1671ccffeec6",
+    "createdAt": "2026-12-26T22:37:05Z",
+    "app": {
+      "name": "Insomniac",
+      "version": "0.9.7-alpha.6",
+      "versionCode": 90706,
+      "engine": "0.9.7-alpha.6",
+      "platform": "android",
+      "frontend": "app"
+    },
+    "device": {
+      "manufacturer": "HMD Global",
+      "model": "TA-1004",
+      "color": "",
+      "soc": "qcom",
+      "cpu": "qcom",
+      "cores": 8,
+      "os": "Android 9 (API 28)",
+      "gpu": ""
+    },
+    "scoreVersion": "TB-9.5-NOKIA8-SD835",
+    "scores": {"single": 191.257034, "multi": 804.738950},
+    "tests": [
+      {"phase": "multi", "id": 0, "name": "Video encoding · x264-inspired", "unit": "pixels/s", "throughput": 231730344.944460, "score": 813.169177, "valid": true},
+      {"phase": "multi", "id": 1, "name": "Min-cost route planning · MCF-inspired", "unit": "solves/s", "throughput": 18166.272136, "score": 816.645185, "valid": true},
+      {"phase": "multi", "id": 2, "name": "AES-256 CTR · hardware AES where available", "unit": "bytes/s", "throughput": 9001168992.424383, "score": 681.069674, "valid": true},
+      {"phase": "multi", "id": 3, "name": "Ray tracing · POV-Ray-inspired", "unit": "pixels/s", "throughput": 34892927.776704, "score": 816.925438, "valid": true},
+      {"phase": "multi", "id": 4, "name": "Molecular dynamics · NAMD-inspired", "unit": "pair interactions/s", "throughput": 450849150.531202, "score": 805.976052, "valid": true},
+      {"phase": "multi", "id": 5, "name": "FP32 lattice fluid simulation · LBM-inspired", "unit": "FP32 lattice-cell updates/s", "throughput": 21184969.825347, "score": 795.903816, "valid": true},
+      {"phase": "multi", "id": 6, "name": "Tensor-field evolution · BSSN-inspired", "unit": "field-cell updates/s", "throughput": 60860046.102547, "score": 794.175435, "valid": true},
+      {"phase": "multi", "id": 7, "name": "Finite-element tomography solver · Parest-inspired", "unit": "finite-element DOF iterations/s", "throughput": 45730407.408831, "score": 805.181470, "valid": true},
+      {"phase": "multi", "id": 8, "name": "Discrete-event network simulation · OMNeT++-inspired", "unit": "network events/s", "throughput": 23044013.240104, "score": 812.900475, "valid": true},
+      {"phase": "multi", "id": 9, "name": "High-compression data pipeline · XZ-class", "unit": "input bytes/s (DEFLATE round-trip)", "throughput": 152710193.475899, "score": 826.043061, "valid": true},
+      {"phase": "single", "id": 0, "name": "Video encoding · x264-inspired", "unit": "pixels/s", "throughput": 43565887.643972, "score": 152.877850, "valid": true},
+      {"phase": "single", "id": 1, "name": "Min-cost route planning · MCF-inspired", "unit": "solves/s", "throughput": 2849.091551, "score": 128.077840, "valid": true},
+      {"phase": "single", "id": 2, "name": "AES-256 CTR · hardware AES where available", "unit": "bytes/s", "throughput": 1502726511.405713, "score": 113.703171, "valid": true},
+      {"phase": "single", "id": 3, "name": "Ray tracing · POV-Ray-inspired", "unit": "pixels/s", "throughput": 6374423.062454, "score": 149.240224, "valid": true},
+      {"phase": "single", "id": 4, "name": "Molecular dynamics · NAMD-inspired", "unit": "pair interactions/s", "throughput": 74640345.415259, "score": 133.433391, "valid": true},
+      {"phase": "single", "id": 5, "name": "FP32 lattice fluid simulation · LBM-inspired", "unit": "FP32 lattice-cell updates/s", "throughput": 5875694.813935, "score": 220.745555, "valid": true},
+      {"phase": "single", "id": 6, "name": "Tensor-field evolution · BSSN-inspired", "unit": "field-cell updates/s", "throughput": 38843292.741142, "score": 506.874228, "valid": true},
+      {"phase": "single", "id": 7, "name": "Finite-element tomography solver · Parest-inspired", "unit": "finite-element DOF iterations/s", "throughput": 39503355.711139, "score": 695.540928, "valid": true},
+      {"phase": "single", "id": 8, "name": "Discrete-event network simulation · OMNeT++-inspired", "unit": "network events/s", "throughput": 3854878.336657, "score": 135.984665, "valid": true},
+      {"phase": "single", "id": 9, "name": "High-compression data pipeline · XZ-class", "unit": "input bytes/s (DEFLATE round-trip)", "throughput": 26155652.154054, "score": 141.481682, "valid": true}
+    ],
+    "settings": {"cooldownSeconds": 4.000000}
+  },
+  "proof": {"proofVersion":1,"seed":"1669ec721b8455c581a1eba4fb84543c0d2e594d0092098d3e364fd5cdb82e22","workloads":[{"id":0,"iterations":4,"units":675840,"digest":"8ac90e20e2378b07"},{"id":1,"iterations":400,"units":400,"digest":"36ae31d6e461e0d0"},{"id":2,"iterations":2000,"units":131072000,"digest":"9e0d8548b0ba8f14"},{"id":3,"iterations":8,"units":294912,"digest":"a3c2bccf2e5e8000"},{"id":4,"iterations":8,"units":440064,"digest":"825c95f3eae52627"},{"id":5,"iterations":4,"units":129024,"digest":"c245f6c405bd06c0"},{"id":6,"iterations":4,"units":549120,"digest":"b0fc4e7d392c30c0"},{"id":7,"iterations":4,"units":2882880,"digest":"caa4d78d1bd099c4"},{"id":8,"iterations":400,"units":102400,"digest":"82465ccc02759c10"},{"id":9,"iterations":4,"units":3145728,"digest":"d2c7ddf743f00000"}],"ms":603},
+  "attestation": {
+    "alg": "SHA256withECDSA",
+    "signature": "MEYCIQDkVD+B8CTKYsJ6V+yzhUK0NM5LJNpcwS1iRKw7AGgxlgIhALFWcBUmBWwCnmZoUwCkLHk1CF6QMe9Ypo8DPwjhMVQL",
+    "strongBox": false,
+    "chain": [
+      "MIICpjCCAk2gAwIBAgIBATAKBggqhkjOPQQDAjCBiDELMAkGA1UEBhMCVVMxEzARBgNVBAgMCkNhbGlmb3JuaWExFTATBgNVBAoMDEdvb2dsZSwgSW5jLjEQMA4GA1UECwwHQW5kcm9pZDE7MDkGA1UEAwwyQW5kcm9pZCBLZXlzdG9yZSBTb2Z0d2FyZSBBdHRlc3RhdGlvbiBJbnRlcm1lZGlhdGUwIBcNNzAwMTAxMDAwMDAwWhgPMjEwNjAyMDcwNjI4MTVaMB8xHTAbBgNVBAMMFEFuZHJvaWQgS2V5c3RvcmUgS2V5MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEmDkayG8S/qpEjv3oJg5JtRSf1N23M5UFXNQirkI7SavaD1wu2aaOkwJX9v6+0bobf8waeeWIhQyhkkktnSQtKOCAQwwggEIMAsGA1UdDwQEAwIHgDCB1wYKKwYBBAHWeQIBEQSByDCBxQIBAgoBAAIBAQoBAQQgFmnschuEVcWBoeuk+4RUPA0uWU0AkgmNPjZP1c24LiIEADBgv4U9CAIGAaK0drBYv4VFUAROMEwxJjAkBB1kZXYubmlnaHRzaG90LnRocm91Z2hwdXRiZW5jaAIDAWJSMSIEIBOgh+EQUGeDpY8XFsyFE0SqJqt7ouTBEiwPLBl1mhp3MDGhBTEDAgECogMCAQOjBAICAQClBTEDAgEEqgMCAQG/g3cCBQC/hT4DAgEAv4U/AgUAMB8GA1UdIwQYMBaAFD/8rNYasTqegSC41SUcxWW7HpGpMAoGCCqGSM49BAMCA0cAMEQCID73mRtRxr06wSoTLqXDKrIklwBbiSGvxdw8cMLgpPDhAiA+/6g5bwOA5TAFwlIwvmayYBrOwYhvTzBdfCMLq+SJxQ==",
+      "MIICeDCCAh6gAwIBAgICEAEwCgYIKoZIzj0EAwIwgZgxCzAJBgNVBAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1Nb3VudGFpbiBWaWV3MRUwEwYDVQQKDAxHb29nbGUsIEluYy4xEDAOBgNVBAsMB0FuZHJvaWQxMzAxBgNVBAMMKkFuZHJvaWQgS2V5c3RvcmUgU29mdHdhcmUgQXR0ZXN0YXRpb24gUm9vdDAeFw0xNjAxMTEwMDQ2MDlaFw0yNjAxMDgwMDQ2MDlaMIGIMQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTEVMBMGA1UECgwMR29vZ2xlLCBJbmMuMRAwDgYDVQQLDAdBbmRyb2lkMTswOQYDVQQDDDJBbmRyb2lkIEtleXN0b3JlIFNvZnR3YXJlIEF0dGVzdGF0aW9uIEludGVybWVkaWF0ZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABOueefhCY1msyyqRTImGzHCtkGaTgqlzJhP+rMv4ISdMIXSXSir+pblNf2bU4GUQZjW8U7ego6ZxWD7bPhGuEBSjZjBkMB0GA1UdDgQWBBQ//KzWGrE6noEguNUlHMVlux6RqTAfBgNVHSMEGDAWgBTIrel3TEXDo88NFhDkeUM6IVowzzASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIChDAKBggqhkjOPQQDAgNIADBFAiBLipt77oK8wDOHri/AiZi03cONqycqRZ9pDMfDktQPjgIhAO7aAV229DLp1IQ7YkyUBO86fMy9Xvsiu+f+uXc/WT/7",
+      "MIICizCCAjKgAwIBAgIJAKIFntEOQ1tXMAoGCCqGSM49BAMCMIGYMQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNTW91bnRhaW4gVmlldzEVMBMGA1UECgwMR29vZ2xlLCBJbmMuMRAwDgYDVQQLDAdBbmRyb2lkMTMwMQYDVQQDDCpBbmRyb2lkIEtleXN0b3JlIFNvZnR3YXJlIEF0dGVzdGF0aW9uIFJvb3QwHhcNMTYwMTExMDA0MzUwWhcNMzYwMTA2MDA0MzUwWjCBmDELMAkGA1UEBhMCVVMxEzARBgNVBAgMCkNhbGlmb3JuaWExFjAUBgNVBAcMDU1vdW50YWluIFZpZXcxFTATBgNVBAoMDEdvb2dsZSwgSW5jLjEQMA4GA1UECwwHQW5kcm9pZDEzMDEGA1UEAwwqQW5kcm9pZCBLZXlzdG9yZSBTb2Z0d2FyZSBBdHRlc3RhdGlvbiBSb290MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE7l1ex+HA220Dpn7mthvsTWpdamguD/9/SQ59dx9EIm29sa/6FsvHrcV30lacqrewLVQBXT5DKyqO107sSHVBpKNjMGEwHQYDVR0OBBYEFMit6XdMRcOjzw0WEOR5QzohWjDPMB8GA1UdIwQYMBaAFMit6XdMRcOjzw0WEOR5QzohWjDPMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgKEMAoGCCqGSM49BAMCA0cAMEQCIDUho++LNEYenNVg8x1YiSBq3KNlQfYNns6KGYxmSGB7AiBNC/NR2TB8fVvaNTQdqEcbY6WFZTytTySn502vQX3xvw=="
+    ]
+  }
+}
