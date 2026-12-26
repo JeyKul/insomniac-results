@@ -1,0 +1,15 @@
+{
+  "id": "91ff1ddea62311ee",
+  "runId": "692057b7-e841-4751-a013-ae8ca75e837d",
+  "kind": "cpu",
+  "mode": "standard",
+  "status": "checked",
+  "tags": [],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2026-12-26T21:56:58Z",
+  "attestation": null,
+  "notes": [
+    "not verified: software keystore (no secure hardware on this phone or ROM); engine proof and values checked"
+  ]
+}
