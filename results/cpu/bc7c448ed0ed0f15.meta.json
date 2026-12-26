@@ -1,0 +1,15 @@
+{
+  "id": "bc7c448ed0ed0f15",
+  "runId": "d9180084-9c83-45f9-816c-ef614dd7aba8",
+  "kind": "cpu",
+  "mode": "standard",
+  "status": "checked",
+  "tags": [],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2026-12-26T21:26:17Z",
+  "attestation": null,
+  "notes": [
+    "not verified: broken certificate chain at CN=A Keymaster Key; engine proof and values checked"
+  ]
+}
