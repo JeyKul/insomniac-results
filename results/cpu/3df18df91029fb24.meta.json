@@ -1,0 +1,17 @@
+{
+  "id": "3df18df91029fb24",
+  "runId": "1632488f-95da-4bd1-a72c-49d1581e9d35",
+  "kind": "cpu",
+  "mode": "optimized",
+  "status": "checked",
+  "tags": [
+    "Score Builder"
+  ],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2026-12-27T22:00:31Z",
+  "attestation": null,
+  "notes": [
+    "this phone cannot attest keys in hardware: proof only"
+  ]
+}
