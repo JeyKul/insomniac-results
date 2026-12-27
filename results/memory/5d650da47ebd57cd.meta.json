@@ -1,0 +1,15 @@
+{
+  "id": "5d650da47ebd57cd",
+  "runId": "b4187c17-cb31-4f49-a055-123902821298",
+  "kind": "memory",
+  "mode": "multi",
+  "status": "checked",
+  "tags": [],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2026-12-27T22:01:52Z",
+  "attestation": null,
+  "notes": [
+    "this phone cannot attest keys in hardware: proof only"
+  ]
+}
