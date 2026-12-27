@@ -1,0 +1,38 @@
+{
+  "format": "insomniac-result/1",
+  "payload": {
+    "kind": "gpu",
+    "mode": "standard",
+    "runId": "8c635943-7b88-40a4-8ad1-365a07f2ae4a",
+    "createdAt": "2026-12-27T17:01:03Z",
+    "app": {
+      "name": "Insomniac",
+      "version": "0.9.7-alpha.6",
+      "engine": "0.9.7-alpha.6",
+      "platform": "windows",
+      "frontend": "gui"
+    },
+    "device": {
+      "manufacturer": "To Be Filled By O.E.M.",
+      "model": "To Be Filled By O.E.M.",
+      "soc": "",
+      "cpu": "Intel(R) Core(TM) i7-4790K CPU @ 4.00GHz",
+      "cores": 8,
+      "os": "Windows 10 IoT Enterprise LTSC 2024 (build 26100)",
+      "gpu": "NVIDIA GeForce GTX 1060 6GB"
+    },
+    "scoreVersion": "GPU-0.2",
+    "api": "vulkan",
+    "scores": {"gpu": 2785.438617},
+    "tests": [
+      {"phase": "gpu", "id": 0, "name": "Geometry", "unit": "triangles/s", "throughput": 2784460719.710000, "score": 3112.520366, "valid": true},
+      {"phase": "gpu", "id": 1, "name": "Texture & fill", "unit": "texels/s", "throughput": 105695004909.580994, "score": 1440.575234, "valid": true},
+      {"phase": "gpu", "id": 2, "name": "Shader math", "unit": "pixels/s", "throughput": 429046289.473000, "score": 2264.096514, "valid": true},
+      {"phase": "gpu", "id": 3, "name": "Compute", "unit": "interactions/s", "throughput": 134475918205.389999, "score": 6370.247191, "valid": true},
+      {"phase": "gpu", "id": 4, "name": "Bandwidth", "unit": "bytes/s", "throughput": 292856839582.481018, "score": 2277.269359, "valid": true},
+      {"phase": "gpu", "id": 5, "name": "Sakura scene", "unit": "frames/s", "throughput": 303.691000, "score": 3171.376358, "valid": true}
+    ],
+    "settings": {}
+  },
+  "proof": {"proofVersion":1,"seed":"49b24be54ed2854ffbe00b191c83e00726db677a963d0b750c97fbf1b3985792","workloads":[{"id":0,"iterations":4,"units":675840,"digest":"3247ac8e8417e2cb"},{"id":1,"iterations":400,"units":400,"digest":"36ae31d6e461e0d0"},{"id":2,"iterations":2000,"units":131072000,"digest":"9641522be0253ae4"},{"id":3,"iterations":8,"units":294912,"digest":"a3c2bccf2e5e8000"},{"id":4,"iterations":8,"units":440064,"digest":"825c95bf10736b6c"},{"id":5,"iterations":4,"units":129024,"digest":"9bc533207ad8852f"},{"id":6,"iterations":4,"units":549120,"digest":"2b1db73a9e91e358"},{"id":7,"iterations":4,"units":2882880,"digest":"39dbdceac2d61cac"},{"id":8,"iterations":400,"units":102400,"digest":"8d6bede8cadbb502"},{"id":9,"iterations":4,"units":3145728,"digest":"d2c7ddf743f00000"}],"ms":250}
+}
