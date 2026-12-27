@@ -1,0 +1,40 @@
+{
+  "format": "insomniac-result/1",
+  "payload": {
+    "kind": "gpu",
+    "mode": "standard",
+    "runId": "55bc0b39-d364-4e6c-abe6-d178c12bf933",
+    "createdAt": "2026-12-27T22:46:20Z",
+    "app": {
+      "name": "Insomniac",
+      "version": "0.9.7-alpha.6",
+      "versionCode": 90706,
+      "engine": "0.9.7-alpha.6",
+      "platform": "android",
+      "frontend": "app"
+    },
+    "device": {
+      "manufacturer": "samsung",
+      "model": "SM-P610",
+      "color": "",
+      "soc": "Samsung Exynos 9611",
+      "cpu": "exynos9611",
+      "cores": 8,
+      "os": "Android 16 (API 36)",
+      "gpu": "Mali-G72"
+    },
+    "scoreVersion": "GPU-0.2",
+    "api": "vulkan",
+    "scores": {"gpu": 65.977609},
+    "tests": [
+      {"phase": "gpu", "id": 0, "name": "Geometry", "unit": "triangles/s", "throughput": 96674557.348000, "score": 108.064562, "valid": true},
+      {"phase": "gpu", "id": 1, "name": "Texture & fill", "unit": "texels/s", "throughput": 2878929617.852000, "score": 39.238512, "valid": true},
+      {"phase": "gpu", "id": 2, "name": "Shader math", "unit": "pixels/s", "throughput": 6926373.803000, "score": 36.550785, "valid": true},
+      {"phase": "gpu", "id": 3, "name": "Compute", "unit": "interactions/s", "throughput": 1723116845.678000, "score": 81.625620, "valid": true},
+      {"phase": "gpu", "id": 4, "name": "Bandwidth", "unit": "bytes/s", "throughput": 9485463496.120000, "score": 73.759436, "valid": true},
+      {"phase": "gpu", "id": 5, "name": "Sakura scene", "unit": "frames/s", "throughput": 8.465000, "score": 88.398079, "valid": true}
+    ],
+    "settings": {}
+  },
+  "proof": {"proofVersion":1,"seed":"0f1680c745bfce1829118b1b325abbe531052ffaf23f35dff9e775d4271c3db3","workloads":[{"id":0,"iterations":4,"units":675840,"digest":"eb258c0ced104bd6"},{"id":1,"iterations":400,"units":400,"digest":"36ae31d6e461e0d0"},{"id":2,"iterations":2000,"units":131072000,"digest":"24d564a14dc50dee"},{"id":3,"iterations":8,"units":294912,"digest":"a3c2bccf2e5e8000"},{"id":4,"iterations":8,"units":440064,"digest":"825c95b519a6d58d"},{"id":5,"iterations":4,"units":129024,"digest":"8b7b06654afaa0d1"},{"id":6,"iterations":4,"units":549120,"digest":"b0fc4e7d392c30c0"},{"id":7,"iterations":4,"units":2882880,"digest":"3a77ece407c76e83"},{"id":8,"iterations":400,"units":102400,"digest":"4cceca3e0c5aeffb"},{"id":9,"iterations":4,"units":3145728,"digest":"d2c7ddf743f00000"}],"ms":644}
+}

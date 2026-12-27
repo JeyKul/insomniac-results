@@ -1,0 +1,15 @@
+{
+  "id": "0f1680c745bfce18",
+  "runId": "55bc0b39-d364-4e6c-abe6-d178c12bf933",
+  "kind": "gpu",
+  "mode": "standard",
+  "status": "checked",
+  "tags": [],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2026-12-27T22:50:16Z",
+  "attestation": null,
+  "notes": [
+    "this phone cannot attest keys in hardware: proof only"
+  ]
+}
