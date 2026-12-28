@@ -1,0 +1,15 @@
+{
+  "id": "79d7c9c6fdba8c09",
+  "runId": "f10a0fd5-e747-4878-a272-600de24d72c3",
+  "kind": "gpu",
+  "mode": "standard",
+  "status": "checked",
+  "tags": [],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2026-12-28T22:04:48Z",
+  "attestation": null,
+  "notes": [
+    "not verified: software keystore (no secure hardware on this phone or ROM); engine proof and values checked"
+  ]
+}
