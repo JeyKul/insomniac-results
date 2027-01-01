@@ -1,0 +1,38 @@
+{
+  "format": "insomniac-result/1",
+  "payload": {
+    "kind": "gpu",
+    "mode": "standard",
+    "runId": "22973597-1d2d-4dbe-b418-1805d553542f",
+    "createdAt": "2027-01-01T22:23:29Z",
+    "app": {
+      "name": "Insomniac",
+      "version": "0.9.7-alpha.6",
+      "engine": "0.9.7-alpha.6",
+      "platform": "windows",
+      "frontend": "gui"
+    },
+    "device": {
+      "manufacturer": "ASUSTeK COMPUTER INC.",
+      "model": "ROG Strix G513QM_G513QM",
+      "soc": "",
+      "cpu": "AMD Ryzen 9 5900HX with Radeon Graphics",
+      "cores": 16,
+      "os": "Windows 10 Home (build 26200)",
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+    },
+    "scoreVersion": "GPU-0.2",
+    "api": "vulkan",
+    "scores": {"gpu": 5106.531326},
+    "tests": [
+      {"phase": "gpu", "id": 0, "name": "Geometry", "unit": "triangles/s", "throughput": 4069646259.501000, "score": 4549.123921, "valid": true},
+      {"phase": "gpu", "id": 1, "name": "Texture & fill", "unit": "texels/s", "throughput": 193157734144.444000, "score": 2632.652776, "valid": true},
+      {"phase": "gpu", "id": 2, "name": "Shader math", "unit": "pixels/s", "throughput": 933418539.393000, "score": 4925.691501, "valid": true},
+      {"phase": "gpu", "id": 3, "name": "Compute", "unit": "interactions/s", "throughput": 185731819137.803009, "score": 8798.286079, "valid": true},
+      {"phase": "gpu", "id": 4, "name": "Bandwidth", "unit": "bytes/s", "throughput": 551395354142.958984, "score": 4287.677715, "valid": true},
+      {"phase": "gpu", "id": 5, "name": "Sakura scene", "unit": "frames/s", "throughput": 763.012000, "score": 7967.961571, "valid": true}
+    ],
+    "settings": {}
+  },
+  "proof": {"proofVersion":1,"seed":"aeb4975306ee544538ac6a3fc8515c64ddacae7262e76babd94cb5108df9ba0b","workloads":[{"id":0,"iterations":4,"units":675840,"digest":"9bee266573b46655"},{"id":1,"iterations":400,"units":400,"digest":"36ae31d6e461e0d0"},{"id":2,"iterations":2000,"units":131072000,"digest":"529d9199b0f03c3a"},{"id":3,"iterations":8,"units":294912,"digest":"a3c2bccf2e5e8000"},{"id":4,"iterations":8,"units":440064,"digest":"825c95a5a7e52d3e"},{"id":5,"iterations":4,"units":129024,"digest":"e997dfba3d889b2e"},{"id":6,"iterations":4,"units":549120,"digest":"2b1db73a9e91e358"},{"id":7,"iterations":4,"units":2882880,"digest":"3ba7d527e60e669b"},{"id":8,"iterations":400,"units":102400,"digest":"975ecc38c294c950"},{"id":9,"iterations":4,"units":3145728,"digest":"d2c7ddf743f00000"}],"ms":171}
+}
