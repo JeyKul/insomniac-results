@@ -1,0 +1,25 @@
+{
+  "id": "fa7dce8c0738ac01",
+  "runId": "cabcadd0-6fdb-42de-9132-1ffe7434c0dc",
+  "kind": "cpu",
+  "mode": "standard",
+  "status": "verified",
+  "tags": [
+    "TEE",
+    "unlocked bootloader"
+  ],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2027-01-01T21:56:45Z",
+  "attestation": {
+    "security_level": "tee",
+    "strongbox": false,
+    "device_locked": false,
+    "boot_state": "unverified",
+    "signer": "release",
+    "os_version": 120000,
+    "os_patch_level": 202401,
+    "debug_build": false
+  },
+  "notes": []
+}
