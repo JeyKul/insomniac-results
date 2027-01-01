@@ -1,0 +1,25 @@
+{
+  "id": "3e4ded7453a47525",
+  "runId": "73c15a07-a869-42bc-aebd-986a7bbbd57a",
+  "kind": "gpu",
+  "mode": "standard",
+  "status": "verified",
+  "tags": [
+    "TEE",
+    "unlocked bootloader"
+  ],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2027-01-01T21:59:29Z",
+  "attestation": {
+    "security_level": "tee",
+    "strongbox": false,
+    "device_locked": false,
+    "boot_state": "unverified",
+    "signer": "release",
+    "os_version": 120000,
+    "os_patch_level": 202401,
+    "debug_build": false
+  },
+  "notes": []
+}
