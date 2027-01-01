@@ -1,0 +1,25 @@
+{
+  "id": "47a08b6bb69ea02c",
+  "runId": "6b970bd9-c70e-42d6-9235-1ba07a80934c",
+  "kind": "memory",
+  "mode": "multi",
+  "status": "verified",
+  "tags": [
+    "TEE",
+    "unlocked bootloader"
+  ],
+  "submitter": "@TheNightShot",
+  "telegramId": 5301820891,
+  "publishedAt": "2027-01-01T21:56:50Z",
+  "attestation": {
+    "security_level": "tee",
+    "strongbox": false,
+    "device_locked": false,
+    "boot_state": "unverified",
+    "signer": "release",
+    "os_version": 120000,
+    "os_patch_level": 202401,
+    "debug_build": false
+  },
+  "notes": []
+}
